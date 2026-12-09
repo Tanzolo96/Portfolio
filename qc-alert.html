@@ -564,20 +564,7 @@
 .qc-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .qc-fig{margin:28px 0 0}
 .qc-ds{margin-top:40px}
-/* escalation, light */
-.qc-esc{border-radius:20px;background:#fff;border:1px solid var(--line);padding:clamp(16px,2.4vw,22px);box-shadow:0 22px 44px -32px rgba(0,0,0,.35)}
-.qc-esc__clock b{color:var(--ink)}
-.qc-esc__clock b span{color:var(--faint)}
-.qc-esc__clock p{color:var(--sub)}
-.qc-esc.is-owned .qc-esc__clock p{color:#3f7d00}
-.qc-esc input{accent-color:var(--accent)}
-.qc-esc__chain li{background:var(--panel);color:var(--faint)}
-.qc-esc__chain li.is-on{background:var(--alert-soft);color:var(--ink)}
-.qc-esc__chain li.is-on span{color:var(--alert)}
-.qc-esc.is-owned .qc-esc__chain li.is-on{background:#EEFBD2}
-.qc-esc.is-owned .qc-esc__chain li.is-on span{color:#3f7d00}
-.qc-esc__own{background:var(--alert);color:#fff}
-.qc-esc.is-owned .qc-esc__own{background:var(--lime);color:#0b0b0c}
+.qc-esc{box-shadow:0 30px 60px -36px rgba(0,0,0,.55)}
 .qc-dfi{grid-template-columns:repeat(3,1fr)}
 @media (max-width:980px){.qc-strip{grid-template-columns:repeat(3,1fr);row-gap:24px}}
 @media (max-width:840px){
@@ -623,7 +610,7 @@
       <p class="qc-cover__pitch">Making sure a failed yarn test reaches the right person, <span>before more bad yarn is made.</span></p>
     </div>
     <div class="qc-cover__vis">
-      <figure class="qc-cover__phone"><img src="qc/scr-takeover.webp" alt="QC Alert full-screen critical alert on a supervisor's phone: count test failed on Frame 12"></figure>
+      <figure class="qc-cover__phone"><img src="qc/scr-takeover.webp?v=2" alt="QC Alert full-screen critical alert on a supervisor's phone: count test failed on Frame 12"></figure>
       <div class="qc-cover__chip"><b>0:01</b><span>to “I’m fixing it”</span></div>
     </div>
   </header>
@@ -881,14 +868,14 @@
         <div class="eyebrow">11 · The idea</div>
         <h2 class="sec__h">One shared record for every failed test.</h2>
         <p class="prose">The phone is where things happen; the dashboard is the record. <mark class="hl">Nothing closes until a re-test passes.</mark></p>
-        <video class="qc-video" src="qc/qc-flow.mp4" poster="qc/qc-flow-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the live prototype: a failed test is reported, alerted, fixed, re-tested and recorded"></video>
+        <video class="qc-video" src="qc/qc-flow.mp4?v=2" poster="qc/qc-flow-poster.webp?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the live prototype: a failed test is reported, alerted, fixed, re-tested and recorded"></video>
         <p class="cap">The working prototype, start to finish: report, alert, “I’m fixing it”, fixed, re-test, record. <a class="qc-link" href="https://tanzolo96.github.io/Studio-3/#demo" target="_blank" rel="noopener">Try it yourself ↗</a></p>
         <ol class="qc-strip">
-          <li><img src="qc/scr-lab-report.webp" alt="Lab tester reports a failed count test on Frame 12" loading="lazy"><b>Report</b><span>The lab tester logs the failed reading.</span></li>
-          <li><img src="qc/scr-takeover.webp" alt="Full-screen critical alert on the supervisor's phone" loading="lazy"><b>Alert</b><span>The supervisor’s phone takes over, with sound.</span></li>
-          <li><img src="qc/scr-fixing.webp" alt="Supervisor owns the alert and the fixing timer runs" loading="lazy"><b>I’m fixing it</b><span>One owner. The timer starts.</span></li>
-          <li><img src="qc/scr-fix-en.webp" alt="Fix report asking what did you fix" loading="lazy"><b>Fixed</b><span>One question: what did you fix?</span></li>
-          <li><img src="qc/scr-closed.webp" alt="Re-test within limit, the alert is closed" loading="lazy"><b>Closed</b><span>The re-test passes. Now it’s closed.</span></li>
+          <li><img src="qc/scr-lab-report.webp?v=2" alt="Lab tester reports a failed count test on Frame 12" loading="lazy"><b>Report</b><span>The lab tester logs the failed reading.</span></li>
+          <li><img src="qc/scr-takeover.webp?v=2" alt="Full-screen critical alert on the supervisor's phone" loading="lazy"><b>Alert</b><span>The supervisor’s phone takes over, with sound.</span></li>
+          <li><img src="qc/scr-fixing.webp?v=2" alt="Supervisor owns the alert and the fixing timer runs" loading="lazy"><b>I’m fixing it</b><span>One owner. The timer starts.</span></li>
+          <li><img src="qc/scr-fix-en.webp?v=2" alt="Fix report asking what did you fix" loading="lazy"><b>Fixed</b><span>One question: what did you fix?</span></li>
+          <li><img src="qc/scr-closed.webp?v=2" alt="Re-test within limit, the alert is closed" loading="lazy"><b>Closed</b><span>The re-test passes. Now it’s closed.</span></li>
         </ol>
       </section>
 
@@ -899,7 +886,7 @@
         <p class="prose">Four problems we heard in the mill, and the screen that answers each one.</p>
         <div class="qc-rows">
           <div class="qc-row">
-            <figure class="qc-row__vis"><div class="dev"><img src="qc/scr-takeover.webp" alt="Full-screen critical alert with an I’m fixing it button" loading="lazy"></div></figure>
+            <figure class="qc-row__vis"><div class="dev"><img src="qc/scr-takeover.webp?v=2" alt="Full-screen critical alert with an I’m fixing it button" loading="lazy"></div></figure>
             <div class="qc-row__txt">
               <span class="qc-k">Problem · Nobody owns the fault</span>
               <h3 class="qc-row__h">One tap claims it</h3>
@@ -927,7 +914,7 @@
             </div>
           </div>
           <div class="qc-row">
-            <figure class="qc-row__vis"><div class="dev"><img id="qcFixImg" src="qc/scr-fix-en.webp" data-en="qc/scr-fix-en.webp" data-hi="qc/scr-fix-hi.webp" alt="Fix report: what did you fix? with six large options" loading="lazy"></div>
+            <figure class="qc-row__vis"><div class="dev"><img id="qcFixImg" src="qc/scr-fix-en.webp?v=2" data-en="qc/scr-fix-en.webp?v=2" data-hi="qc/scr-fix-hi.webp?v=2" alt="Fix report: what did you fix? with six large options" loading="lazy"></div>
               <div class="qc-seg qc-seg--c" id="qcLang"><button type="button" aria-pressed="true" data-l="en">English</button><button type="button" aria-pressed="false" data-l="hi">हिंदी</button></div></figure>
             <div class="qc-row__txt">
               <span class="qc-k">Problem · Floor staff skip long forms</span>
