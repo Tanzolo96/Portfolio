@@ -292,8 +292,54 @@
 .qc-round ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:q}
 .qc-round li{counter-increment:q;display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--body)}
 .qc-round li::before{content:counter(q,decimal-leading-zero);font-family:var(--mono);font-size:11.5px;color:var(--faint);padding-top:2px}
-.qc-map{margin:30px 0 0;padding:clamp(16px,3vw,28px);border-radius:16px;background:var(--panel)}
-.qc-map svg{display:block;width:100%;height:auto}
+.qc-map{margin:30px 0 0;padding:clamp(18px,3vw,32px);border-radius:22px;background:var(--dk);color:var(--dk-ink);font-family:var(--sans)}
+.qc-map .qc-k{color:var(--dk-sub)}
+.qc-map__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px}
+.qc-map__key{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dk-sub)}
+.qc-map__key i{width:26px;border-top:2px dashed var(--dk-red)}
+.qc-map__lane{position:relative;border-radius:18px;background:var(--dk-card);padding:34px clamp(12px,2vw,20px) 18px}
+.qc-map__ln{position:absolute;left:18px;top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6c6c76}
+.qc-map__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr);align-items:center}
+.qc-map__row--office{grid-template-columns:minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr)}
+.qc-map__row--office .qc-node:first-child{grid-column:3}
+.qc-map__row--office .qc-edge{grid-column:4}
+.qc-map__row--office .qc-node:last-child{grid-column:5}
+.qc-node{display:flex;align-items:center;gap:10px;min-width:0;border-radius:999px;background:var(--dk-2);padding:6px 14px 6px 6px}
+.qc-node__av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#34343a;display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--dk-sub)}
+.qc-node__av img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1)}
+.qc-node__tx{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.qc-node b{font-weight:500;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc-node small{font-size:12px;color:var(--dk-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc-node.is-hub{background:var(--dk-v);box-shadow:0 0 0 6px rgba(123,92,255,.18)}
+.qc-node.is-hub small{color:#e2dbff}
+.qc-node.is-hub .qc-node__av img{filter:none}
+.qc-node.is-late small{color:var(--dk-red)}
+.qc-edge{position:relative;height:40px;display:grid;place-items:center}
+.qc-edge::before{content:"";position:absolute;left:6px;right:10px;top:50%;border-top:2px dashed var(--dk-red);opacity:.75}
+.qc-edge::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border-top:2px solid var(--dk-red);border-right:2px solid var(--dk-red);transform:translateY(-50%) rotate(45deg);opacity:.75}
+.qc-edge__tag{position:relative;display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:#2a1c1b;color:#ffb4ad;font-size:11.5px;font-weight:500;padding:4px 9px 4px 7px;white-space:nowrap}
+.qc-edge__tag svg{width:12px;height:12px}
+.qc-edge.is-late .qc-edge__tag{background:var(--dk-2);color:var(--dk-sub)}
+.qc-map__up{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr);padding:0 clamp(12px,2vw,20px);height:58px;position:relative}
+.qc-map__up .qc-edge__tag{grid-column:3;justify-self:center;align-self:center;z-index:1}
+.qc-map__up::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed var(--dk-red);opacity:.75}
+.qc-map__sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.qc-map__sum div{border-radius:16px;background:var(--dk-card);padding:14px 16px;font-size:13px;color:var(--dk-sub)}
+.qc-map__sum b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(28px,3vw,36px);letter-spacing:-0.03em;line-height:1;color:var(--dk-ink);margin-bottom:6px}
+.qc-map__sum b.is-red{color:var(--dk-red)}
+.qc-map__cap{margin-top:12px}
+@media (max-width:760px){
+  .qc-map__row,.qc-map__row--office{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .qc-map__row--office .qc-node:first-child,.qc-map__row--office .qc-edge,.qc-map__row--office .qc-node:last-child{grid-column:1}
+  .qc-edge{height:46px}
+  .qc-edge::before{left:31px;right:auto;top:4px;bottom:10px;border-top:0;border-left:2px dashed var(--dk-red)}
+  .qc-edge::after{left:27px;right:auto;top:auto;bottom:6px;transform:rotate(135deg)}
+  .qc-edge__tag{justify-self:start;margin-left:48px}
+  .qc-map__up{display:flex;height:50px;padding:0 0 0 calc(clamp(12px,2vw,20px) + 25px)}
+  .qc-map__up::before{left:calc(clamp(12px,2vw,20px) + 25px)}
+  .qc-map__up .qc-edge__tag{margin-left:24px}
+  .qc-node{width:100%}
+}
 
 /* 04 people */
 .qc-ppl{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -712,24 +758,27 @@
           </div>
         </div>
         <figure class="qc-map">
-          <svg viewBox="0 0 680 220" role="img" aria-label="Stakeholder map: who calls whom when a test fails">
-            <defs><marker id="qcAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A3A29B"/></marker></defs>
-            <g fill="none" stroke="#A3A29B" stroke-width="1.4" stroke-dasharray="4 5" marker-end="url(#qcAr)">
-              <path d="M150 164 H262"/><path d="M418 164 H530"/><path d="M340 140 V92"/><path d="M418 66 H530"/>
-            </g>
-            <g font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing=".06em" fill="#6A6A62" text-anchor="middle">
-              <text x="206" y="154">PHONE CALL</text><text x="474" y="154">SENDS FITTER</text><text x="392" y="120">CALLS, MAYBE</text><text x="474" y="56">HEARS IT LATE</text>
-            </g>
-            <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
-              <rect x="10" y="138" width="140" height="52" rx="26" fill="#fff" stroke="#E6E5E0"/><text x="80" y="160" font-size="14" font-weight="500" fill="#2B2A28">Lab tester</text><text x="80" y="177" font-size="11.5" fill="#6A6A62">runs the test</text>
-              <rect x="262" y="138" width="156" height="52" rx="26" fill="#EFEAFF"/><text x="340" y="160" font-size="14" font-weight="500" fill="#2B2A28">Supervisor</text><text x="340" y="177" font-size="11.5" fill="#6A6A62">owns the frame</text>
-              <rect x="530" y="138" width="140" height="52" rx="26" fill="#fff" stroke="#E6E5E0"/><text x="600" y="160" font-size="14" font-weight="500" fill="#2B2A28">Fitter</text><text x="600" y="177" font-size="11.5" fill="#6A6A62">fixes the machine</text>
-              <rect x="262" y="40" width="156" height="52" rx="26" fill="#fff" stroke="#E6E5E0"/><text x="340" y="62" font-size="14" font-weight="500" fill="#2B2A28">QC manager</text><text x="340" y="79" font-size="11.5" fill="#6A6A62">owns quality</text>
-              <rect x="530" y="40" width="140" height="52" rx="26" fill="#fff" stroke="#E6E5E0"/><text x="600" y="62" font-size="14" font-weight="500" fill="#2B2A28">Plant head</text><text x="600" y="79" font-size="11.5" fill="#6A6A62">final owner</text>
-            </g>
-          </svg>
-          <figcaption class="cap">Stakeholder map. Every handover is a phone call, and nothing records it.</figcaption>
+          <div class="qc-map__top"><span class="qc-k">When a test fails today</span><span class="qc-map__key"><i></i>Phone call, nothing written down</span></div>
+          <div class="qc-map__lane"><span class="qc-map__ln">Floor</span>
+            <div class="qc-map__row">
+              <div class="qc-node "><span class="qc-node__av"><img src="qc/p-lab-tester.webp" alt="" loading="lazy"></span><span class="qc-node__tx"><b>Lab tester</b><small>Finds the failed test</small></span></div>
+              <div class="qc-edge "><span class="qc-edge__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>Calls</span></div>
+              <div class="qc-node is-hub"><span class="qc-node__av"><img src="qc/p-supervisor.webp" alt="" loading="lazy"></span><span class="qc-node__tx"><b>Supervisor</b><small>Owns the frame</small></span></div>
+              <div class="qc-edge "><span class="qc-edge__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>Calls the fitter</span></div>
+              <div class="qc-node "><span class="qc-node__av"><span>F</span></span><span class="qc-node__tx"><b>Fitter</b><small>Fixes the machine</small></span></div>
+            </div>
+          </div>
+          <div class="qc-map__up"><span class="qc-edge__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>Calls, maybe</span></div>
+          <div class="qc-map__lane"><span class="qc-map__ln">Office</span>
+            <div class="qc-map__row qc-map__row--office">
+              <div class="qc-node "><span class="qc-node__av"><img src="qc/p-qc-manager.webp" alt="" loading="lazy"></span><span class="qc-node__tx"><b>QC manager</b><small>Owns quality</small></span></div>
+              <div class="qc-edge is-late"><span class="qc-edge__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>Late</span></div>
+              <div class="qc-node is-late"><span class="qc-node__av"><img src="qc/p-plant-head.webp" alt="" loading="lazy"></span><span class="qc-node__tx"><b>Plant head</b><small>Hears it last</small></span></div>
+            </div>
+          </div>
+          <div class="qc-map__sum"><div><b>4</b>handovers</div><div><b>4</b>phone calls</div><div><b class="is-red">0</b>records kept</div></div>
         </figure>
+        <p class="cap qc-map__cap">Stakeholder map. Everything runs through the supervisor, and every handover is a phone call.</p>
       </section>
 
       <!-- 04 -->
