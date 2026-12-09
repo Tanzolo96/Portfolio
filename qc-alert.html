@@ -292,16 +292,22 @@
 .qc-round ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:q}
 .qc-round li{counter-increment:q;display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--body)}
 .qc-round li::before{content:counter(q,decimal-leading-zero);font-family:var(--mono);font-size:11.5px;color:var(--faint);padding-top:2px}
-.qc-map{margin:36px 0 0;padding:0}
-.qc-map__g{display:grid;grid-template-columns:auto minmax(48px,1fr) auto minmax(48px,1fr) auto;grid-template-areas:"a ab b bc c" ". . bd . ." ". . d de e";align-items:center;justify-items:center;row-gap:0;max-width:760px}
-.qc-map__n{font-family:var(--display);font-weight:700;font-size:clamp(17px,1.8vw,21px);letter-spacing:-0.015em;color:var(--ink);white-space:nowrap}
-.qc-map__n.is-hub{color:var(--accent)}
-.qc-map__e{position:relative;justify-self:stretch;margin:0 12px;padding-bottom:8px;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line-2,#cfcdc6)}
-.qc-map__e::after{content:"";position:absolute;right:-1px;bottom:-4px;width:7px;height:7px;border-top:1px solid #cfcdc6;border-right:1px solid #cfcdc6;transform:rotate(45deg)}
-.qc-map__e.is-v{justify-self:center;width:0;height:60px;margin:8px 0;padding:0;border-bottom:0;border-left:1px solid #cfcdc6;text-align:left;text-indent:14px;line-height:60px;white-space:nowrap}
-.qc-map__e.is-v::after{right:auto;left:-4px;bottom:-1px;transform:rotate(135deg)}
-.qc-map .cap{margin-top:22px}
-@media (max-width:560px){.qc-map__n{font-size:15px}.qc-map__e{margin:0 6px;font-size:9.5px;letter-spacing:.04em}.qc-map__g{grid-template-columns:auto minmax(36px,1fr) auto minmax(36px,1fr) auto}}
+.qc-map{margin:48px 0 0;padding:clamp(18px,3vw,30px);border-radius:16px;background:var(--panel)}
+.qc-map__hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 24px;padding-bottom:18px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.qc-map__key{font-size:13.5px;color:var(--sub)}
+.qc-map__g{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr) 76px minmax(0,1fr);grid-template-areas:"a ab b bc c" ". . bd . ." ". . d de e";align-items:center}
+.qc-map__n{min-width:0;border-radius:12px;background:#fff;border:1px solid var(--line);padding:12px 14px}
+.qc-map__n b{display:block;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--ink)}
+.qc-map__n small{display:block;margin-top:2px;font-size:13px;color:var(--sub)}
+.qc-map__n.is-hub{border-color:var(--accent);background:var(--v-soft)}
+.qc-map__n.is-hub b{color:var(--accent)}
+.qc-map__a{position:relative;height:1px;margin:0 8px;background:var(--faint)}
+.qc-map__a::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid var(--faint);border-right:1px solid var(--faint);transform:rotate(45deg)}
+.qc-map__a em{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.qc-map__a.is-v{justify-self:center;width:1px;height:40px;margin:8px 0}
+.qc-map__a.is-v::after{right:-3px;top:auto;bottom:0;transform:rotate(135deg)}
+.qc-map__a.is-v em{left:12px;right:auto;bottom:auto;top:50%;transform:translateY(-50%)}
+@media (max-width:620px){.qc-map__g{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr)}.qc-map__a{margin:0 3px}.qc-map__a:not(.is-v) em{display:none}.qc-map__n{padding:9px 8px}.qc-map__n b{font-size:13px}.qc-map__n small{font-size:11px}}
 
 /* 04 people */
 .qc-ppl{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -716,18 +722,18 @@
           </div>
         </div>
         <figure class="qc-map" aria-label="Stakeholder map: who calls whom when a test fails">
+          <div class="qc-map__hd"><div><span class="qc-k">Stakeholder map</span><h3 class="qc-t">Who hears about a failed test</h3></div><span class="qc-map__key">Every arrow is a phone call. Nothing is written down.</span></div>
           <div class="qc-map__g">
-            <span class="qc-map__n" style="grid-area:a">Lab tester</span>
-            <span class="qc-map__e" style="grid-area:ab">calls</span>
-            <span class="qc-map__n is-hub" style="grid-area:b">Supervisor</span>
-            <span class="qc-map__e" style="grid-area:bc">calls</span>
-            <span class="qc-map__n" style="grid-area:c">Fitter</span>
-            <span class="qc-map__e is-v" style="grid-area:bd">calls, maybe</span>
-            <span class="qc-map__n" style="grid-area:d">QC manager</span>
-            <span class="qc-map__e" style="grid-area:de">later</span>
-            <span class="qc-map__n" style="grid-area:e">Plant head</span>
+            <div class="qc-map__n " style="grid-area:a"><b>Lab tester</b><small>Finds it</small></div>
+            <span class="qc-map__a " style="grid-area:ab"><em>calls</em></span>
+            <div class="qc-map__n is-hub" style="grid-area:b"><b>Supervisor</b><small>Owns the frame</small></div>
+            <span class="qc-map__a " style="grid-area:bc"><em>calls</em></span>
+            <div class="qc-map__n " style="grid-area:c"><b>Fitter</b><small>Fixes it</small></div>
+            <span class="qc-map__a is-v" style="grid-area:bd"><em>maybe</em></span>
+            <div class="qc-map__n " style="grid-area:d"><b>QC manager</b><small>Owns quality</small></div>
+            <span class="qc-map__a " style="grid-area:de"><em>later</em></span>
+            <div class="qc-map__n " style="grid-area:e"><b>Plant head</b><small>Hears it last</small></div>
           </div>
-          <figcaption class="cap">Every arrow is a phone call. Nothing is written down.</figcaption>
         </figure>
       </section>
 
