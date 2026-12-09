@@ -292,54 +292,16 @@
 .qc-round ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:q}
 .qc-round li{counter-increment:q;display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--body)}
 .qc-round li::before{content:counter(q,decimal-leading-zero);font-family:var(--mono);font-size:11.5px;color:var(--faint);padding-top:2px}
-.qc-map{margin:30px 0 0;padding:clamp(18px,3vw,32px);border-radius:22px;background:var(--dk);color:var(--dk-ink);font-family:var(--sans)}
-.qc-map .qc-k{color:var(--dk-sub)}
-.qc-map__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px}
-.qc-map__key{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dk-sub)}
-.qc-map__key i{width:26px;border-top:2px dashed var(--dk-red)}
-.qc-map__lane{position:relative;border-radius:18px;background:var(--dk-card);padding:34px clamp(12px,2vw,20px) 18px}
-.qc-map__ln{position:absolute;left:18px;top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6c6c76}
-.qc-map__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr);align-items:center}
-.qc-map__row--office{grid-template-columns:minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr)}
-.qc-map__row--office .qc-node:first-child{grid-column:3}
-.qc-map__row--office .qc-edge{grid-column:4}
-.qc-map__row--office .qc-node:last-child{grid-column:5}
-.qc-node{display:flex;align-items:center;gap:10px;min-width:0;border-radius:999px;background:var(--dk-2);padding:6px 14px 6px 6px}
-.qc-node__av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#34343a;display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--dk-sub)}
-.qc-node__av img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1)}
-.qc-node__tx{min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.qc-node b{font-weight:500;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qc-node small{font-size:12px;color:var(--dk-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qc-node.is-hub{background:var(--dk-v);box-shadow:0 0 0 6px rgba(123,92,255,.18)}
-.qc-node.is-hub small{color:#e2dbff}
-.qc-node.is-hub .qc-node__av img{filter:none}
-.qc-node.is-late small{color:var(--dk-red)}
-.qc-edge{position:relative;height:40px;display:grid;place-items:center}
-.qc-edge::before{content:"";position:absolute;left:6px;right:10px;top:50%;border-top:2px dashed var(--dk-red);opacity:.75}
-.qc-edge::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border-top:2px solid var(--dk-red);border-right:2px solid var(--dk-red);transform:translateY(-50%) rotate(45deg);opacity:.75}
-.qc-edge__tag{position:relative;display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:#2a1c1b;color:#ffb4ad;font-size:11.5px;font-weight:500;padding:4px 9px 4px 7px;white-space:nowrap}
-.qc-edge__tag svg{width:12px;height:12px}
-.qc-edge.is-late .qc-edge__tag{background:var(--dk-2);color:var(--dk-sub)}
-.qc-map__up{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr) minmax(70px,.7fr) minmax(0,1fr);padding:0 clamp(12px,2vw,20px);height:58px;position:relative}
-.qc-map__up .qc-edge__tag{grid-column:3;justify-self:center;align-self:center;z-index:1}
-.qc-map__up::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed var(--dk-red);opacity:.75}
-.qc-map__sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.qc-map__sum div{border-radius:16px;background:var(--dk-card);padding:14px 16px;font-size:13px;color:var(--dk-sub)}
-.qc-map__sum b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(28px,3vw,36px);letter-spacing:-0.03em;line-height:1;color:var(--dk-ink);margin-bottom:6px}
-.qc-map__sum b.is-red{color:var(--dk-red)}
-.qc-map__cap{margin-top:12px}
-@media (max-width:760px){
-  .qc-map__row,.qc-map__row--office{grid-template-columns:minmax(0,1fr);row-gap:0}
-  .qc-map__row--office .qc-node:first-child,.qc-map__row--office .qc-edge,.qc-map__row--office .qc-node:last-child{grid-column:1}
-  .qc-edge{height:46px}
-  .qc-edge::before{left:31px;right:auto;top:4px;bottom:10px;border-top:0;border-left:2px dashed var(--dk-red)}
-  .qc-edge::after{left:27px;right:auto;top:auto;bottom:6px;transform:rotate(135deg)}
-  .qc-edge__tag{justify-self:start;margin-left:48px}
-  .qc-map__up{display:flex;height:50px;padding:0 0 0 calc(clamp(12px,2vw,20px) + 25px)}
-  .qc-map__up::before{left:calc(clamp(12px,2vw,20px) + 25px)}
-  .qc-map__up .qc-edge__tag{margin-left:24px}
-  .qc-node{width:100%}
-}
+.qc-map{margin:36px 0 0;padding:0}
+.qc-map__g{display:grid;grid-template-columns:auto minmax(48px,1fr) auto minmax(48px,1fr) auto;grid-template-areas:"a ab b bc c" ". . bd . ." ". . d de e";align-items:center;justify-items:center;row-gap:0;max-width:760px}
+.qc-map__n{font-family:var(--display);font-weight:700;font-size:clamp(17px,1.8vw,21px);letter-spacing:-0.015em;color:var(--ink);white-space:nowrap}
+.qc-map__n.is-hub{color:var(--accent)}
+.qc-map__e{position:relative;justify-self:stretch;margin:0 12px;padding-bottom:8px;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line-2,#cfcdc6)}
+.qc-map__e::after{content:"";position:absolute;right:-1px;bottom:-4px;width:7px;height:7px;border-top:1px solid #cfcdc6;border-right:1px solid #cfcdc6;transform:rotate(45deg)}
+.qc-map__e.is-v{justify-self:center;width:0;height:60px;margin:8px 0;padding:0;border-bottom:0;border-left:1px solid #cfcdc6;text-align:left;text-indent:14px;line-height:60px;white-space:nowrap}
+.qc-map__e.is-v::after{right:auto;left:-4px;bottom:-1px;transform:rotate(135deg)}
+.qc-map .cap{margin-top:22px}
+@media (max-width:560px){.qc-map__n{font-size:15px}.qc-map__e{margin:0 6px;font-size:9.5px;letter-spacing:.04em}.qc-map__g{grid-template-columns:auto minmax(36px,1fr) auto minmax(36px,1fr) auto}}
 
 /* 04 people */
 .qc-ppl{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -417,20 +379,16 @@
 
 /* 08 */
 .qc-mx{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
-.qc-mx__plot{position:relative;aspect-ratio:4/3;border-radius:16px;background:var(--panel);overflow:hidden}
-.qc-mx__plot::before{content:"";position:absolute;left:50%;top:0;width:50%;height:50%;background:var(--v-soft)}
-.qc-mx__plot::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.qc-mx__plot{position:relative;aspect-ratio:4/3;border-left:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 28px 22px}
 .qc-mx__q{position:absolute;z-index:1;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:10px 12px}
 .qc-mx__q.is-hot{color:var(--accent)}
-.qc-mx__y{position:absolute;z-index:1;left:12px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
-.qc-mx__x{position:absolute;z-index:1;right:12px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
-.qc-pt{position:absolute;z-index:2;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:0;cursor:pointer;
-  font:500 13.5px var(--sans);color:var(--ink);background:#fff;border-radius:999px;padding:7px 13px 7px 27px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px -6px rgba(0,0,0,.18);transition:box-shadow .2s ease}
-.qc-pt::before{content:"";position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--faint)}
-.qc-pt.is-pick{background:var(--accent);color:#fff}
-.qc-pt.is-pick::before{background:var(--lime)}
-.qc-pt.is-on{box-shadow:0 0 0 2px var(--ink)}
-.qc-pt.is-pick.is-on{box-shadow:0 0 0 4px rgba(106,70,255,.22)}
+.qc-mx__y{position:absolute;z-index:1;left:-22px;top:0;transform:rotate(-90deg) translateX(-100%);transform-origin:0 0;white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.qc-mx__x{position:absolute;z-index:1;right:0;bottom:-24px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.qc-pt{position:absolute;z-index:2;left:var(--x);top:var(--y);transform:translate(-6px,-50%);display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;cursor:pointer;font:500 15px var(--sans);color:var(--sub)}
+.qc-pt::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--faint);flex:none}
+.qc-pt:hover,.qc-pt.is-on{color:var(--ink)}
+.qc-pt.is-pick{color:var(--accent);font-weight:600}
+.qc-pt.is-pick::before{background:var(--accent);box-shadow:0 0 0 5px rgba(106,70,255,.16)}
 .qc-mx__tip{font-family:var(--display);font-weight:700;font-size:clamp(18px,1.9vw,22px);line-height:1.3;letter-spacing:-0.015em;color:var(--ink)}
 .qc-pull{margin-top:clamp(36px,5vw,52px);border-top:1px solid var(--ink);padding-top:18px}
 .qc-strike{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-family:var(--display);font-weight:700;font-size:clamp(22px,2.8vw,32px);color:var(--ink);letter-spacing:-0.025em}
@@ -757,28 +715,20 @@
             </ol>
           </div>
         </div>
-        <figure class="qc-map">
-          <div class="qc-map__top"><span class="qc-k">When a test fails today</span><span class="qc-map__key"><i></i>Phone call, nothing written down</span></div>
-          <div class="qc-map__lane"><span class="qc-map__ln">Floor</span>
-            <div class="qc-map__row">
-              <div class="qc-node "><span class="qc-node__av"><img src="qc/p-lab-tester.webp" alt="" loading="lazy"></span><span class="qc-node__tx"><b>Lab tester</b><small>Finds the failed test</small></span></div>
-              <div class="qc-edge "><span class="qc-edge__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>Calls</span></div>
-              <div class="qc-node is-hub"><span class="qc-node__av"><img src="qc/p-supervisor.webp" alt="" loading="lazy"></span><span class="qc-node__tx"><b>Supervisor</b><small>Owns the frame</small></span></div>
-              <div class="qc-edge "><span class="qc-edge__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>Calls the fitter</span></div>
-              <div class="qc-node "><span class="qc-node__av"><span>F</span></span><span class="qc-node__tx"><b>Fitter</b><small>Fixes the machine</small></span></div>
-            </div>
+        <figure class="qc-map" aria-label="Stakeholder map: who calls whom when a test fails">
+          <div class="qc-map__g">
+            <span class="qc-map__n" style="grid-area:a">Lab tester</span>
+            <span class="qc-map__e" style="grid-area:ab">calls</span>
+            <span class="qc-map__n is-hub" style="grid-area:b">Supervisor</span>
+            <span class="qc-map__e" style="grid-area:bc">calls</span>
+            <span class="qc-map__n" style="grid-area:c">Fitter</span>
+            <span class="qc-map__e is-v" style="grid-area:bd">calls, maybe</span>
+            <span class="qc-map__n" style="grid-area:d">QC manager</span>
+            <span class="qc-map__e" style="grid-area:de">later</span>
+            <span class="qc-map__n" style="grid-area:e">Plant head</span>
           </div>
-          <div class="qc-map__up"><span class="qc-edge__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>Calls, maybe</span></div>
-          <div class="qc-map__lane"><span class="qc-map__ln">Office</span>
-            <div class="qc-map__row qc-map__row--office">
-              <div class="qc-node "><span class="qc-node__av"><img src="qc/p-qc-manager.webp" alt="" loading="lazy"></span><span class="qc-node__tx"><b>QC manager</b><small>Owns quality</small></span></div>
-              <div class="qc-edge is-late"><span class="qc-edge__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>Late</span></div>
-              <div class="qc-node is-late"><span class="qc-node__av"><img src="qc/p-plant-head.webp" alt="" loading="lazy"></span><span class="qc-node__tx"><b>Plant head</b><small>Hears it last</small></span></div>
-            </div>
-          </div>
-          <div class="qc-map__sum"><div><b>4</b>handovers</div><div><b>4</b>phone calls</div><div><b class="is-red">0</b>records kept</div></div>
+          <figcaption class="cap">Every arrow is a phone call. Nothing is written down.</figcaption>
         </figure>
-        <p class="cap qc-map__cap">Stakeholder map. Everything runs through the supervisor, and every handover is a phone call.</p>
       </section>
 
       <!-- 04 -->
@@ -870,12 +820,10 @@
       <section id="choosing" class="sec">
         <div class="eyebrow">08 · Choosing the problem</div>
         <h2 class="sec__h">Why QC, not planning or logistics.</h2>
-        <p class="prose">QC sits at the start of the chain, and it is the one place design can change. Hover a point.</p>
+        <p class="prose">QC sits at the start of the chain, and it is the one place design can change. Hover or tap a point.</p>
         <div class="qc-mx" id="qcMatrix">
           <div class="qc-mx__plot">
-            <span class="qc-mx__q" style="left:2%;top:3%">High impact, hard to design</span>
-            <span class="qc-mx__q is-hot" style="right:2%;top:3%;text-align:right">Fix it first</span>
-            <span class="qc-mx__y">Business impact ↑</span><span class="qc-mx__x">Can design change it? →</span>
+            <span class="qc-mx__y">Business impact →</span><span class="qc-mx__x">Can design change it? →</span>
             <button type="button" class="qc-pt" style="--x:20%;--y:30%" data-t="Logistics: high impact, but late dispatch is a symptom. Design can’t speed up a truck.">Logistics</button>
             <button type="button" class="qc-pt" style="--x:34%;--y:46%" data-t="Planning: plans break mainly because of quality news from earlier batches.">Planning</button>
             <button type="button" class="qc-pt is-pick is-on" style="--x:78%;--y:24%" data-t="QC: the start of the chain. The results already exist; they just reach people late. That is a design problem.">QC</button>
