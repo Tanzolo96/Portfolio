@@ -661,6 +661,48 @@
   .qc-dgrid{grid-template-columns:1fr}
 }
 
+/* v5 */
+.qc-f__vis:has(.qc-f__esc){align-items:stretch}
+.qc-f__esc{display:flex;flex-direction:column}
+.qc-f__esc .qc-esc{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-radius:26px}
+.qc-f__esc .qc-esc .qc-k{display:block;margin:0;color:var(--dk-sub)}
+.qc-f__esc .qc-esc__chain{margin:0}
+.qc-f__esc .qc-esc input{margin:0}
+.qc-f__escCap{margin-top:12px;text-align:center;font-size:13px;color:var(--sub)}
+.qc-ph2 figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc-ch{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qc-ch li{min-width:0}
+.qc-ch button{position:relative;overflow:hidden;width:100%;height:100%;text-align:left;border:0;cursor:pointer;border-radius:14px;background:var(--panel);padding:14px 16px 16px;font:inherit;color:var(--sub);transition:background .25s ease,color .25s ease}
+.qc-ch button:hover{background:#ebe9e3}
+.qc-ch__n{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.qc-ch b{display:block;margin-top:6px;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--ink)}
+.qc-ch button>span:last-of-type{display:block;margin-top:4px;font-size:13.5px;line-height:1.45}
+.qc-ch i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.qc-ch button.is-on{background:#0b0b0c;color:#c9c9d1}
+.qc-ch button.is-on b{color:#fff}
+.qc-ch button.is-on .qc-ch__n{color:var(--dk-lime)}
+.qc-sc{margin-top:28px}
+.qc-sc .qc-seg{flex-wrap:wrap}
+.qc-sc__p{margin-top:22px;border-radius:20px;background:var(--panel);padding:clamp(18px,3vw,30px)}
+.qc-sc__who{font-size:15px;line-height:1.5;color:var(--sub);margin-bottom:20px}
+.qc-sc__who b{color:var(--ink);font-weight:600}
+.qc-sc__ph{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+.qc-sc__ph img{display:block;width:100%;height:auto;border-radius:18px;border:5px solid #111;background:#111;box-shadow:0 18px 30px -22px rgba(0,0,0,.5)}
+.qc-sc__ph li span{display:block;margin-top:10px;text-align:center;font-size:13px;color:var(--sub)}
+.qc-sc .qc-dgrid{margin-top:0}
+@media (max-width:980px){.qc-ch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.qc-ch{grid-template-columns:1fr}.qc-sc__ph{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qc-f__vis:has(.qc-f__esc){grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px)}
+.qc-f__esc .qc-esc{gap:10px;padding:18px}
+.qc-f__esc .qc-esc__clock b{font-size:clamp(38px,3.6vw,48px)}
+.qc-f__esc .qc-esc__clock p{margin-top:6px;font-size:12.5px;min-height:2.9em}
+.qc-f__esc .qc-esc__chain{gap:5px}
+.qc-f__esc .qc-esc__chain li{padding:7px 9px;font-size:12px;border-radius:12px}
+.qc-f__esc .qc-esc__chain span{margin-bottom:3px;font-size:10px}
+.qc-f__esc .qc-esc__own{margin-top:0;padding:10px;font-size:13.5px}
+@media (max-width:980px){.qc-f__vis:has(.qc-f__esc){grid-template-columns:1fr}.qc-f__esc .qc-esc{min-height:0}}
+@media (max-width:620px){.qc-ph2 figcaption{white-space:normal}}
+
 .qc-dash{font-family:var(--sans);font-weight:500;margin:0 .04em}
 .qc-phx{aspect-ratio:21/8;border:0;border-radius:16px}
 
@@ -961,8 +1003,16 @@
         <div class="eyebrow">11 · The idea</div>
         <h2 class="sec__h">One shared record for every failed test.</h2>
         <p class="prose">The phone is where things happen; the dashboard is the record. <mark class="hl">Nothing closes until a re-test passes.</mark></p>
-        <video class="qc-video" src="qc/qc-flow.mp4?v=2" poster="qc/qc-flow-poster.webp?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the live prototype: a failed test is reported, alerted, fixed, re-tested and recorded"></video>
-        <p class="cap">The working prototype, start to finish: report, alert, “I’m fixing it”, fixed, re-test, record. <a class="qc-link" href="https://tanzolo96.github.io/Studio-3/#demo" target="_blank" rel="noopener">Try it yourself ↗</a></p>
+        <video class="qc-video" id="qcVid" src="qc/qc-flow.mp4?v=2" poster="qc/qc-flow-poster.webp?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the live prototype: a failed test is reported, alerted, fixed, re-tested and recorded"></video>
+        <ol class="qc-ch" id="qcCh" aria-label="What happens in the video">
+          <li><button type="button" data-t="2.2" data-e="8.6"><span class="qc-ch__n">01 · Lab tester</span><b>Report</b><span>Rohan’s count test on Frame 12 reads 28.9, outside the limit. Frame, test, reading: sent.</span><i></i></button></li>
+          <li><button type="button" data-t="8.6" data-e="11.9"><span class="qc-ch__n">02 · Supervisor</span><b>Alert</b><span>Krish’s phone takes over, with sound. The dashboard shows the alert and starts counting.</span><i></i></button></li>
+          <li><button type="button" data-t="11.9" data-e="14.9"><span class="qc-ch__n">03 · Supervisor</span><b>I’m fixing it</b><span>One tap makes Krish the owner. The escalation stops and a fixing timer starts.</span><i></i></button></li>
+          <li><button type="button" data-t="14.9" data-e="19.8"><span class="qc-ch__n">04 · Supervisor</span><b>Fixed</b><span>When the frame runs right, he answers one question: what did you fix?</span><i></i></button></li>
+          <li><button type="button" data-t="19.8" data-e="26.35"><span class="qc-ch__n">05 · Lab tester</span><b>Re-test</b><span>Rohan re-tests: 30.0, within limit, so the alert closes. A fail would reopen it.</span><i></i></button></li>
+          <li><button type="button" data-t="26.35" data-e="30"><span class="qc-ch__n">06 · QC manager</span><b>On the record</b><span>Every message and answer lands in Priya’s dashboard: who was told, and when.</span><i></i></button></li>
+        </ol>
+        <p class="cap">Tap a step to jump to it. The working prototype, start to finish. <a class="qc-link" href="https://tanzolo96.github.io/Studio-3/#demo" target="_blank" rel="noopener">Try it yourself ↗</a></p>
         <ol class="qc-strip">
           <li><img src="qc/scr-lab-report.webp?v=2" alt="Lab tester reports a failed count test on Frame 12" loading="lazy"><b>Report</b><span>The lab tester logs the failed reading.</span></li>
           <li><img src="qc/scr-takeover.webp?v=2" alt="Full-screen critical alert on the supervisor's phone" loading="lazy"><b>Alert</b><span>The supervisor’s phone takes over, with sound.</span></li>
@@ -989,11 +1039,11 @@
           <div class="qc-f__vis">
             <div class="qc-ph3">
               <figure class="qc-ph2"><div class="dev"><img src="qc/scr-krish-clear.webp" alt="Supervisor phone, all clear: no active issues" loading="lazy"></div><figcaption>Quiet while tests pass</figcaption></figure>
-              <figure class="qc-ph2"><div class="dev"><img src="qc/scr-takeover.webp?v=2" alt="Full-screen critical alert with an I’m fixing it button" loading="lazy"></div><figcaption>A fail takes over the screen</figcaption></figure>
+              <figure class="qc-ph2"><div class="dev"><img src="qc/scr-takeover.webp?v=2" alt="Full-screen critical alert with an I’m fixing it button" loading="lazy"></div><figcaption>A fail takes over</figcaption></figure>
               <figure class="qc-ph2"><div class="dev"><img src="qc/scr-fixing.webp?v=2" alt="Supervisor owns the alert and a fixing timer runs" loading="lazy"></div><figcaption>One tap: owner and timer</figcaption></figure>
             </div>
-            <div class="qc-f__esc"><span class="qc-k">If nobody taps · drag the clock</span>
-              <div class="qc-esc" id="qcEsc">
+            <div class="qc-f__esc">
+              <div class="qc-esc" id="qcEsc"><span class="qc-k">If nobody taps · drag the clock</span>
                 <div class="qc-esc__clock"><b id="qcEscT">0<span>:00</span></b><p id="qcEscW">Nobody has tapped yet. Alerted: Krish, the shift supervisor.</p></div>
                 <input type="range" min="0" max="25" step="1" value="0" id="qcEscR" aria-label="Minutes since the alert">
                 <ol class="qc-esc__chain">
@@ -1004,6 +1054,7 @@
                 </ol>
                 <button type="button" class="qc-esc__own" id="qcEscOwn">Krish taps “I’m fixing it”</button>
 </div>
+              <p class="qc-f__escCap">If nobody taps, the alert climbs</p>
             </div>
           </div>
         </article>
@@ -1020,7 +1071,7 @@
             <div class="qc-ph3">
               <figure class="qc-ph2"><div class="dev"><img id="qcFixImg" src="qc/scr-fix-en.webp?v=2" data-en="qc/scr-fix-en.webp?v=2" data-hi="qc/scr-fix-hi.webp?v=2" alt="Fix report: what did you fix? with six large options" loading="lazy"></div><figcaption><span class="qc-seg qc-seg--s" id="qcLang"><button type="button" aria-pressed="true" data-l="en">English</button><button type="button" aria-pressed="false" data-l="hi">हिंदी</button></span></figcaption></figure>
               <figure class="qc-ph2"><div class="dev"><img src="qc/scr-lab-sent.webp" alt="Lab tester sees who was told and the live status of the report" loading="lazy"></div><figcaption>The lab follows it live</figcaption></figure>
-              <figure class="qc-ph2"><div class="dev"><img src="qc/scr-closed.webp?v=2" alt="Re-test within limit: the alert is closed" loading="lazy"></div><figcaption>A passing re-test closes it</figcaption></figure>
+              <figure class="qc-ph2"><div class="dev"><img src="qc/scr-closed.webp?v=2" alt="Re-test within limit: the alert is closed" loading="lazy"></div><figcaption>A pass closes it</figcaption></figure>
             </div>
           </div>
         </article>
@@ -1053,17 +1104,15 @@
         <div class="eyebrow">13 · Every screen</div>
         <h2 class="sec__h">Two surfaces, four people.</h2>
         <p class="prose">The phone is built for one busy hand on the floor. The dashboard is built for a desk and a full shift.</p>
-        <div class="qc-gal">
-          <div class="qc-gal__row"><div class="qc-gal__who"><span class="qc-k">Lab tester</span><b>Rohan</b><small>Reports a failed test, re-tests after the fix.</small></div>
-            <ol><li><img src="qc/scr-lab-home.webp" alt="Lab home with a Report a failed test button" loading="lazy"><span>Lab home</span></li><li><img src="qc/scr-lab-report.webp?v=2" alt="Report a failed test: frame, test and reading" loading="lazy"><span>Report a fail</span></li><li><img src="qc/scr-lab-sent.webp" alt="Report sent, with live status" loading="lazy"><span>Follow it live</span></li><li><img src="qc/scr-closed.webp?v=2" alt="Re-test within limit" loading="lazy"><span>Re-test</span></li></ol></div>
-          <div class="qc-gal__row"><div class="qc-gal__who"><span class="qc-k">Shift supervisor</span><b>Krish</b><small>Gets the alert, owns the fix, reports it.</small></div>
-            <ol><li><img src="qc/scr-krish-clear.webp" alt="All clear" loading="lazy"><span>All clear</span></li><li><img src="qc/scr-takeover.webp?v=2" alt="Full-screen alert" loading="lazy"><span>Alert</span></li><li><img src="qc/scr-fixing.webp?v=2" alt="Fixing with timer" loading="lazy"><span>Fixing</span></li><li><img src="qc/scr-fix-hi.webp?v=2" alt="Fix report in Hindi" loading="lazy"><span>Fix report, Hindi</span></li></ol></div>
-          <div class="qc-gal__row"><div class="qc-gal__who"><span class="qc-k">Everyone on the floor</span><b>Any role</b><small>Raise a problem by hand, look back at history.</small></div>
-            <ol><li><img src="qc/scr-raise.webp" alt="Raise a ticket on one or more frames" loading="lazy"><span>Raise a ticket</span></li><li><img src="qc/scr-history.webp" alt="History with personal stats" loading="lazy"><span>History</span></li></ol></div>
-        </div>
-        <div class="qc-dgrid">
+        <div class="qc-sc" id="qcScreens">
+          <div class="qc-seg" role="tablist" aria-label="Screens by person"><button type="button" role="tab" aria-selected="true" data-p="lab">Lab tester</button><button type="button" role="tab" aria-selected="false" data-p="sup">Supervisor</button><button type="button" role="tab" aria-selected="false" data-p="all">Everyone</button><button type="button" role="tab" aria-selected="false" data-p="dash">Dashboard</button></div>
+          <div class="qc-sc__p" data-p="lab"><p class="qc-sc__who"><b>Rohan, lab tester.</b> Reports a failed test, re-tests after the fix.</p><ol class="qc-sc__ph"><li><img src="qc/scr-lab-home.webp" alt="Lab home with a Report a failed test button" loading="lazy"><span>Lab home</span></li><li><img src="qc/scr-lab-report.webp?v=2" alt="Report a failed test: frame, test and reading" loading="lazy"><span>Report a fail</span></li><li><img src="qc/scr-lab-sent.webp" alt="Report sent, with live status" loading="lazy"><span>Follow it live</span></li><li><img src="qc/scr-closed.webp?v=2" alt="Re-test within limit" loading="lazy"><span>Re-test</span></li></ol></div>
+          <div class="qc-sc__p" data-p="sup" hidden><p class="qc-sc__who"><b>Krish, shift supervisor.</b> Gets the alert, owns the fix, reports it.</p><ol class="qc-sc__ph"><li><img src="qc/scr-krish-clear.webp" alt="All clear" loading="lazy"><span>All clear</span></li><li><img src="qc/scr-takeover.webp?v=2" alt="Full-screen alert" loading="lazy"><span>Alert</span></li><li><img src="qc/scr-fixing.webp?v=2" alt="Fixing with timer" loading="lazy"><span>Fixing</span></li><li><img src="qc/scr-fix-hi.webp?v=2" alt="Fix report in Hindi" loading="lazy"><span>Fix report, Hindi</span></li></ol></div>
+          <div class="qc-sc__p" data-p="all" hidden><p class="qc-sc__who"><b>Anyone on the floor.</b> Raise a problem by hand, look back at history.</p><ol class="qc-sc__ph"><li><img src="qc/scr-raise.webp" alt="Raise a ticket on one or more frames" loading="lazy"><span>Raise a ticket</span></li><li><img src="qc/scr-history.webp" alt="History with personal stats" loading="lazy"><span>History</span></li></ol></div>
+          <div class="qc-sc__p" data-p="dash" hidden><p class="qc-sc__who"><b>Priya, QC manager.</b> The record of every alert, and the rules for who gets told.</p><div class="qc-dgrid">
           <figure><img class="qc-win" src="qc/scr-d-tickets.webp" alt="Tickets: every failed test, open and past" loading="lazy"><figcaption><b>Tickets</b>Every failed test, open and past.</figcaption></figure>
           <figure><img class="qc-win" src="qc/scr-d-rules.webp" alt="Rules: who gets told and when, and test limits" loading="lazy"><figcaption><b>Rules</b>Who gets told, and when. Only Priya can change it.</figcaption></figure>
+        </div></div>
         </div>
       </section>
 
@@ -1247,6 +1296,28 @@ if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
       tb.forEach(function(x){ x.setAttribute('aria-selected',String(x===b)); });
       di.src=b.dataset.src; di.alt='QC Alert dashboard: '+b.textContent; dc.textContent=b.dataset.cap;
     }); });
+  }
+
+  // 13 screens tabs
+  var sc=document.getElementById('qcScreens');
+  if(sc){
+    var st=[].slice.call(sc.querySelectorAll('[role=tab]')), sp=[].slice.call(sc.querySelectorAll('.qc-sc__p'));
+    st.forEach(function(b){ b.addEventListener('click',function(){
+      st.forEach(function(x){ x.setAttribute('aria-selected',String(x===b)); });
+      sp.forEach(function(p){ p.hidden=p.dataset.p!==b.dataset.p; });
+    }); });
+  }
+
+  // 11 video chapters
+  var vid=document.getElementById('qcVid'), ch=document.getElementById('qcCh');
+  if(vid&&ch){
+    var cb=[].slice.call(ch.querySelectorAll('button'));
+    var tick=function(){ var t=vid.currentTime;
+      cb.forEach(function(b){ var a=+b.dataset.t, e=+b.dataset.e, on=t>=a&&t<e;
+        b.classList.toggle('is-on',on);
+        b.querySelector('i').style.transform='scaleX('+(on?Math.min(1,(t-a)/(e-a)):0)+')'; }); };
+    vid.addEventListener('timeupdate',tick);
+    cb.forEach(function(b){ b.addEventListener('click',function(){ vid.currentTime=+b.dataset.t+0.05; vid.play(); tick(); }); });
   }
 
   // 12 escalation slider
