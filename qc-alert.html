@@ -594,6 +594,73 @@
 .qc-row--wide .qc-row__vis{order:2}
 .qc-row--wide .qc-row__txt p{max-width:60ch}
 
+/* v4: brief, team, features, gallery, system */
+.qc-brief{margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,36px)}
+.qc-brief div{border-top:1px solid var(--line);padding:14px 0 18px}
+.qc-brief dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.qc-brief dd{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.qc-teamhd{margin-top:34px;border-top:1px solid var(--ink);padding-top:14px}
+.qc-team{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qc-team li{display:flex;flex-direction:column;border-radius:16px;background:var(--panel);padding:16px}
+.qc-av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e4e2dc;font-family:var(--mono);font-size:12px;color:var(--sub);margin-bottom:14px}
+.qc-team li.is-me .qc-av{background:var(--accent);color:#fff}
+.qc-team b{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--ink)}
+.qc-team em{font-style:normal;margin-top:2px;font-size:13.5px;font-weight:500;color:var(--ink)}
+.qc-team li.is-me em{color:var(--accent)}
+.qc-team small{margin-top:8px;font-size:13px;line-height:1.45;color:var(--sub)}
+.qc-f{margin-top:clamp(40px,5vw,60px);border-top:1px solid var(--ink);padding-top:20px}
+.qc-f__hd{display:flex;align-items:baseline;gap:16px}
+.qc-f__n{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.qc-f__h{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,28px);letter-spacing:-0.02em;line-height:1.15;color:var(--ink)}
+.qc-f__meta{margin:22px 0 0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.2fr);gap:clamp(14px,2vw,24px)}
+.qc-f__meta dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.qc-f__meta dd{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--sub)}
+.qc-f__meta dd b{color:var(--ink);font-weight:600}
+.qc-f__meta .is-why{border-left:2px solid var(--accent);padding-left:14px}
+.qc-f__meta .is-why dt{color:var(--accent)}
+.qc-f__meta .is-why dd{color:var(--ink)}
+.qc-f__vis{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center}
+.qc-f__vis:not(:has(.qc-f__esc)){grid-template-columns:1fr}
+.qc-ph3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+.qc-f__vis:not(:has(.qc-f__esc)) .qc-ph3{max-width:600px}
+.qc-ph2{margin:0;min-width:0}
+.qc-ph2 .dev{max-width:none;background:#111;padding:6px;border-radius:26px;box-shadow:0 18px 36px -24px rgba(0,0,0,.5)}
+.qc-ph2 .dev img{border-radius:20px}
+.qc-ph2 figcaption{margin-top:12px;text-align:center;font-size:13px;color:var(--sub)}
+.qc-seg--s{padding:3px}.qc-seg--s button{padding:6px 12px;font-size:13px}
+.qc-f__esc .qc-k{display:block;margin-bottom:10px;color:var(--faint)}
+.qc-f__esc .qc-esc__chain{grid-template-columns:1fr 1fr}
+.qc-dt .qc-seg{margin-bottom:16px;flex-wrap:wrap}
+.qc-dt .cap{margin-top:12px}
+.qc-gal{margin-top:30px;display:flex;flex-direction:column;gap:clamp(28px,4vw,40px)}
+.qc-gal__row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(16px,3vw,36px);border-top:1px solid var(--line);padding-top:18px}
+.qc-gal__who b{display:block;margin-top:8px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-0.015em;color:var(--ink)}
+.qc-gal__who small{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--sub)}
+.qc-gal ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+.qc-gal img{display:block;width:100%;height:auto;border-radius:16px;border:4px solid #111;background:#111}
+.qc-gal li span{display:block;margin-top:8px;font-size:12.5px;color:var(--sub)}
+.qc-dgrid{margin-top:clamp(36px,5vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.qc-dgrid figure{margin:0}
+.qc-dgrid figcaption{margin-top:10px;font-size:13.5px;color:var(--sub)}
+.qc-dgrid figcaption b{color:var(--ink);font-weight:600;margin-right:6px}
+.qc-dsb{background:#000}
+@media (max-width:980px){
+  .qc-brief{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qc-team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qc-f__meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qc-f__vis{grid-template-columns:1fr}
+  .qc-gal__row{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .qc-brief{grid-template-columns:1fr}
+  .qc-f__meta{grid-template-columns:1fr}
+  .qc-ph3{gap:8px}
+  .qc-ph2 .dev{padding:4px;border-radius:18px}.qc-ph2 .dev img{border-radius:14px}
+  .qc-ph2 figcaption{font-size:11.5px}
+  .qc-gal ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qc-dgrid{grid-template-columns:1fr}
+}
+
 .qc-dash{font-family:var(--sans);font-weight:500;margin:0 .04em}
 .qc-phx{aspect-ratio:21/8;border:0;border-radius:16px}
 
@@ -637,6 +704,7 @@
       <p class="side__sum">A failed yarn test used to travel by phone, paper and memory. QC Alert gives every fault one owner, a timer and a record.</p>
       <div class="side__navlabel">Navigation</div>
       <nav class="side__nav" id="sideNav" aria-label="Sections">
+        <a href="#brief">Project brief</a>
         <a href="#began">Where it began</a>
         <a href="#field">The field</a>
         <a href="#plan">Research plan</a>
@@ -648,7 +716,9 @@
         <a href="#hmw">How might we</a>
         <a href="#turn">The turning point</a>
         <a href="#idea">The idea</a>
-        <a href="#design">Designing it</a>
+        <a href="#design">Top 3 features</a>
+        <a href="#screens">Every screen</a>
+        <a href="#system">Design system</a>
         <a href="#works">Why this works</a>
         <a href="#taught">Looking back</a>
       </nav>
@@ -656,6 +726,27 @@
     </aside>
 
     <div class="content">
+
+      <!-- BRIEF -->
+      <section id="brief" class="sec qc-briefsec">
+        <div class="eyebrow">Project brief</div>
+        <h2 class="sec__h">Get a failed test to the right person, fast.</h2>
+        <dl class="qc-brief">
+          <div><dt>The brief</dt><dd>Design an enterprise product for manufacturing. We chose a yarn spinning mill.</dd></div>
+          <div><dt>The problem</dt><dd>A failed lab test travels by phone. Nobody owns it, and the machine keeps making bad yarn.</dd></div>
+          <div><dt>Who it is for</dt><dd>Lab testers and shift supervisors on the floor. The QC manager and plant head at the desk.</dd></div>
+          <div><dt>What we made</dt><dd>A phone app that alerts, assigns and closes every fault, and a dashboard that keeps the record.</dd></div>
+          <div><dt>My role</dt><dd>Design lead: flows, UI, the design system and the coded prototype. Research with the team.</dd></div>
+          <div><dt>Context</dt><dd>Studio III, Enterprise Products. Interaction Design, UID Gandhinagar.</dd></div>
+        </dl>
+        <div class="qc-teamhd"><span class="qc-k">Team 11</span></div>
+        <ul class="qc-team">
+          <li class="is-me"><span class="qc-av">TM</span><b>Tanish Maheshwari</b><em>Design lead</em><small>Research, flows, UI, design system, coded prototype</small></li>
+          <li><span class="qc-av">MT</span><b>Mannur Thishya</b><em>Research and synthesis</em><small>Field visits, interviews, synthesis, storyboard</small></li>
+          <li><span class="qc-av">YK</span><b>Yagna Khandelwal</b><em>Research and synthesis</em><small>Field visits, interviews, synthesis, storyboard</small></li>
+          <li><span class="qc-av">IS</span><b>Ishita Sharma</b><em>Research and synthesis</em><small>Field visits, interviews, synthesis, storyboard</small></li>
+        </ul>
+      </section>
 
       <!-- 01 -->
       <section id="began" class="hook">
@@ -670,7 +761,6 @@
           <div><span class="stat">8<small> hours</small></span><span class="stat__l">between lab samples. A fault can run the whole gap</span></div>
           <div><span class="stat">3</span><span class="stat__l">departments under one roof: planning, QC, logistics</span></div>
         </div>
-        <p class="team">Team 11: Mannur Thishya, Ishita Sharma, Tanish Maheshwari · Interaction Design, UID Gandhinagar</p>
       </section>
 
       <!-- 02 -->
@@ -884,20 +974,25 @@
 
       <!-- 12 -->
       <section id="design" class="sec">
-        <div class="eyebrow">12 · Designing it</div>
-        <h2 class="sec__h">A phone for the floor. A dashboard for the desk.</h2>
-        <p class="prose">Four problems we heard in the mill, and the screen that answers each one.</p>
-        <div class="qc-rows">
-          <div class="qc-row">
-            <figure class="qc-row__vis"><div class="dev"><img src="qc/scr-takeover.webp?v=2" alt="Full-screen critical alert with an I’m fixing it button" loading="lazy"></div></figure>
-            <div class="qc-row__txt">
-              <span class="qc-k">Problem · Nobody owns the fault</span>
-              <h3 class="qc-row__h">One tap claims it</h3>
-              <p>“I’m fixing it” makes one person the owner, stops the escalation and starts a timer. Critical alerts take over the screen, with sound.</p>
+        <div class="eyebrow">12 · Top 3 features</div>
+        <h2 class="sec__h">Three features carry the product.</h2>
+        <p class="prose">Each one answers a problem we heard in the mill, for one specific person. Everything else in the app supports these three.</p>
+
+        <article class="qc-f">
+          <header class="qc-f__hd"><span class="qc-f__n">01</span><h3 class="qc-f__h">A full-screen alert, and one tap to own it</h3></header>
+          <dl class="qc-f__meta">
+            <div><dt>For</dt><dd><b>Krish</b>, shift supervisor. The backup, QC manager and plant head if he does not answer.</dd></div>
+            <div><dt>What we heard</dt><dd>“Nobody called me.” Calls get missed, and when one does get through, nobody is clearly in charge of the fix.</dd></div>
+            <div><dt>What we designed</dt><dd>A critical fail takes over his phone, with sound. One tap, “I’m fixing it”, makes him the owner, stops the escalation and starts a timer. If nobody taps, the alert climbs: backup at 5 min, QC manager at 10, plant head at 20.</dd></div>
+            <div class="is-why"><dt>Why this way</dt><dd>Ownership needed one visible moment. That tap is it, and every timing we report is measured from it. The chain copies how the mill already escalates by phone, only timed and automatic.</dd></div>
+          </dl>
+          <div class="qc-f__vis">
+            <div class="qc-ph3">
+              <figure class="qc-ph2"><div class="dev"><img src="qc/scr-krish-clear.webp" alt="Supervisor phone, all clear: no active issues" loading="lazy"></div><figcaption>Quiet while tests pass</figcaption></figure>
+              <figure class="qc-ph2"><div class="dev"><img src="qc/scr-takeover.webp?v=2" alt="Full-screen critical alert with an I’m fixing it button" loading="lazy"></div><figcaption>A fail takes over the screen</figcaption></figure>
+              <figure class="qc-ph2"><div class="dev"><img src="qc/scr-fixing.webp?v=2" alt="Supervisor owns the alert and a fixing timer runs" loading="lazy"></div><figcaption>One tap: owner and timer</figcaption></figure>
             </div>
-          </div>
-          <div class="qc-row qc-row--flip">
-            <div class="qc-row__vis">
+            <div class="qc-f__esc"><span class="qc-k">If nobody taps · drag the clock</span>
               <div class="qc-esc" id="qcEsc">
                 <div class="qc-esc__clock"><b id="qcEscT">0<span>:00</span></b><p id="qcEscW">Nobody has tapped yet. Alerted: Krish, the shift supervisor.</p></div>
                 <input type="range" min="0" max="25" step="1" value="0" id="qcEscR" aria-label="Minutes since the alert">
@@ -908,46 +1003,88 @@
                   <li data-at="20"><span>20 min</span>Plant head</li>
                 </ol>
                 <button type="button" class="qc-esc__own" id="qcEscOwn">Krish taps “I’m fixing it”</button>
+</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="qc-f">
+          <header class="qc-f__hd"><span class="qc-f__n">02</span><h3 class="qc-f__h">One question to report a fix, closed only by a re-test</h3></header>
+          <dl class="qc-f__meta">
+            <div><dt>For</dt><dd><b>Krish</b>, who reports the fix, and <b>Rohan</b>, the lab tester, who confirms it.</dd></div>
+            <div><dt>What we heard</dt><dd>Floor staff found the old report too long and wanted their own language. The lab said: “I did tell him”, with no proof.</dd></div>
+            <div><dt>What we designed</dt><dd>“Fixed” asks one thing: what did you fix? Six large answers, the rest folded under “More details”, and a switch that turns the app into Hindi. Rohan follows each report live, and his re-test closes it. A fail reopens the alert.</dd></div>
+            <div class="is-why"><dt>Why this way</dt><dd>Fewer taps in your own language means the report actually gets filled in. And nothing closes on a promise: only a passing test can end an alert.</dd></div>
+          </dl>
+          <div class="qc-f__vis">
+            <div class="qc-ph3">
+              <figure class="qc-ph2"><div class="dev"><img id="qcFixImg" src="qc/scr-fix-en.webp?v=2" data-en="qc/scr-fix-en.webp?v=2" data-hi="qc/scr-fix-hi.webp?v=2" alt="Fix report: what did you fix? with six large options" loading="lazy"></div><figcaption><span class="qc-seg qc-seg--s" id="qcLang"><button type="button" aria-pressed="true" data-l="en">English</button><button type="button" aria-pressed="false" data-l="hi">हिंदी</button></span></figcaption></figure>
+              <figure class="qc-ph2"><div class="dev"><img src="qc/scr-lab-sent.webp" alt="Lab tester sees who was told and the live status of the report" loading="lazy"></div><figcaption>The lab follows it live</figcaption></figure>
+              <figure class="qc-ph2"><div class="dev"><img src="qc/scr-closed.webp?v=2" alt="Re-test within limit: the alert is closed" loading="lazy"></div><figcaption>A passing re-test closes it</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="qc-f">
+          <header class="qc-f__hd"><span class="qc-f__n">03</span><h3 class="qc-f__h">A dashboard that remembers, but never decides</h3></header>
+          <dl class="qc-f__meta">
+            <div><dt>For</dt><dd><b>Priya</b>, QC manager, and <b>Mohit</b>, plant head.</dd></div>
+            <div><dt>What we heard</dt><dd>“I can see neither side.” “I find out when it’s already late.” Nothing was written down, so nobody could say who was told, or when.</dd></div>
+            <div><dt>What we designed</dt><dd>Every alert, message and answer lands in one record. Priya sees what is open and who it waits on, the message log and a monthly report. Mohit gets the week’s top alerts as short stories, not spreadsheets.</dd></div>
+            <div class="is-why"><dt>Why this way</dt><dd>People act on the floor, so action stays on the phone. The dashboard is memory and a go-between. The plant head needs to understand, not approve, so his view has no buttons to press.</dd></div>
+          </dl>
+          <div class="qc-f__vis">
+            <div class="qc-dt" id="qcDash">
+              <div class="qc-seg" role="tablist" aria-label="Dashboard screens">
+                <button type="button" role="tab" aria-selected="true" data-src="qc/scr-d-overview.webp" data-cap="Priya’s overview: the open alert on Frame 12, and who it is waiting on.">Overview</button>
+                <button type="button" role="tab" aria-selected="false" data-src="qc/scr-d-messages.webp" data-cap="Messages: everything QC Alert sent, and every answer, by day.">Messages</button>
+                <button type="button" role="tab" aria-selected="false" data-src="qc/scr-d-report.webp" data-cap="Monthly report: alerts, time to “I’m fixing it”, fixing time and top causes.">Monthly report</button>
+                <button type="button" role="tab" aria-selected="false" data-src="qc/scr-d-plant.webp" data-cap="Mohit’s view: the same record, with the week’s top alerts as stories.">Plant head</button>
               </div>
-            </div>
-            <div class="qc-row__txt">
-              <span class="qc-k">Problem · Nobody answers the call</span>
-              <h3 class="qc-row__h">The alert climbs the chain</h3>
-              <p>No answer in 5 minutes reaches the backup supervisor, 10 the QC manager, 20 the plant head with a call. Drag the clock to see it.</p>
+              <img class="qc-win" id="qcDashImg" src="qc/scr-d-overview.webp" alt="QC Alert dashboard" loading="lazy">
+              <p class="cap" id="qcDashCap">Priya’s overview: the open alert on Frame 12, and who it is waiting on.</p>
             </div>
           </div>
-          <div class="qc-row">
-            <figure class="qc-row__vis"><div class="dev"><img id="qcFixImg" src="qc/scr-fix-en.webp?v=2" data-en="qc/scr-fix-en.webp?v=2" data-hi="qc/scr-fix-hi.webp?v=2" alt="Fix report: what did you fix? with six large options" loading="lazy"></div>
-              <div class="qc-seg qc-seg--c" id="qcLang"><button type="button" aria-pressed="true" data-l="en">English</button><button type="button" aria-pressed="false" data-l="hi">हिंदी</button></div></figure>
-            <div class="qc-row__txt">
-              <span class="qc-k">Problem · Floor staff skip long forms</span>
-              <h3 class="qc-row__h">One question, in Hindi too</h3>
-              <p>The fix report asks only “what did you fix?”. Everything else is optional and folded away, and a switch on top turns it into Hindi.</p>
-            </div>
-          </div>
-          <div class="qc-row qc-row--flip qc-row--wide">
-            <figure class="qc-row__vis"><img class="qc-win" src="qc/scr-mohit-stories.webp" alt="Plant head dashboard: top alerts this week as short story cards" loading="lazy"></figure>
-            <div class="qc-row__txt">
-              <span class="qc-k">Problem · The plant head gets spreadsheets</span>
-              <h3 class="qc-row__h">The week, told as stories</h3>
-              <p>Mohit sees the week’s top alerts as cards: what failed, how fast someone started, and how long the fix took.</p>
-            </div>
-          </div>
+        </article>
+      </section>
+
+      <!-- SCREENS -->
+      <section id="screens" class="sec">
+        <div class="eyebrow">13 · Every screen</div>
+        <h2 class="sec__h">Two surfaces, four people.</h2>
+        <p class="prose">The phone is built for one busy hand on the floor. The dashboard is built for a desk and a full shift.</p>
+        <div class="qc-gal">
+          <div class="qc-gal__row"><div class="qc-gal__who"><span class="qc-k">Lab tester</span><b>Rohan</b><small>Reports a failed test, re-tests after the fix.</small></div>
+            <ol><li><img src="qc/scr-lab-home.webp" alt="Lab home with a Report a failed test button" loading="lazy"><span>Lab home</span></li><li><img src="qc/scr-lab-report.webp?v=2" alt="Report a failed test: frame, test and reading" loading="lazy"><span>Report a fail</span></li><li><img src="qc/scr-lab-sent.webp" alt="Report sent, with live status" loading="lazy"><span>Follow it live</span></li><li><img src="qc/scr-closed.webp?v=2" alt="Re-test within limit" loading="lazy"><span>Re-test</span></li></ol></div>
+          <div class="qc-gal__row"><div class="qc-gal__who"><span class="qc-k">Shift supervisor</span><b>Krish</b><small>Gets the alert, owns the fix, reports it.</small></div>
+            <ol><li><img src="qc/scr-krish-clear.webp" alt="All clear" loading="lazy"><span>All clear</span></li><li><img src="qc/scr-takeover.webp?v=2" alt="Full-screen alert" loading="lazy"><span>Alert</span></li><li><img src="qc/scr-fixing.webp?v=2" alt="Fixing with timer" loading="lazy"><span>Fixing</span></li><li><img src="qc/scr-fix-hi.webp?v=2" alt="Fix report in Hindi" loading="lazy"><span>Fix report, Hindi</span></li></ol></div>
+          <div class="qc-gal__row"><div class="qc-gal__who"><span class="qc-k">Everyone on the floor</span><b>Any role</b><small>Raise a problem by hand, look back at history.</small></div>
+            <ol><li><img src="qc/scr-raise.webp" alt="Raise a ticket on one or more frames" loading="lazy"><span>Raise a ticket</span></li><li><img src="qc/scr-history.webp" alt="History with personal stats" loading="lazy"><span>History</span></li></ol></div>
         </div>
-        <p class="qc-ds">Design system: 18 parts, built once for the phone and the dashboard. <a class="qc-link" href="https://www.figma.com/design/qDZNbHwEKUBhFapp3osR8I" target="_blank" rel="noopener">See it in Figma ↗</a></p>
+        <div class="qc-dgrid">
+          <figure><img class="qc-win" src="qc/scr-d-tickets.webp" alt="Tickets: every failed test, open and past" loading="lazy"><figcaption><b>Tickets</b>Every failed test, open and past.</figcaption></figure>
+          <figure><img class="qc-win" src="qc/scr-d-rules.webp" alt="Rules: who gets told and when, and test limits" loading="lazy"><figcaption><b>Rules</b>Who gets told, and when. Only Priya can change it.</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- SYSTEM -->
+      <section id="system" class="sec">
+        <div class="eyebrow">14 · Design system</div>
+        <h2 class="sec__h">One language for the floor and the desk.</h2>
+        <p class="prose">24 colour tokens with night and day modes, 9 text styles and 12 components, shared by the phone and the dashboard. <mark class="hl">Red appears only when something on the floor is wrong.</mark></p>
+        <figure class="qc-fig"><img class="qc-win qc-dsb" src="qc/ds-board.webp" alt="QC Alert design system: colour, typography, actions, navigation, content and four principles" loading="lazy">
+          <figcaption class="cap">Lime means now, violet means data, red means a fault. <a class="qc-link" href="https://www.figma.com/design/gvZvoffoiIbH3P771YH0II" target="_blank" rel="noopener">See the file in Figma ↗</a></figcaption></figure>
       </section>
 
       <!-- 13 -->
       <section id="works" class="sec">
-        <div class="eyebrow">13 · Why this works</div>
+        <div class="eyebrow">15 · Why this works</div>
         <h2 class="sec__h">Ownership + speed + memory.</h2>
         <div class="stats">
           <div><span class="stat">1<small> owner</small></span><span class="stat__l">per alert. The first tap owns it and stops the escalation.</span></div>
           <div><span class="stat">3<small> min*</small></span><span class="stat__l">median to “I’m fixing it”, against a 5 min target</span></div>
           <div><span class="stat">1<small> question</small></span><span class="stat__l">to report a fix. Every step is on the record by itself.</span></div>
         </div>
-        <figure class="qc-fig"><img class="qc-win" src="qc/scr-dash-live.webp" alt="QC manager dashboard with a live critical alert on Frame 12, waiting on Krish" loading="lazy">
-          <figcaption class="cap">Priya’s dashboard: a live alert and who it is waiting on. *Simulated in the prototype.</figcaption></figure>
       </section>
 
       <!-- CLOSE -->
@@ -1099,6 +1236,16 @@ if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
       lb.forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); });
       fimg.src=fimg.dataset[b.dataset.l];
       fimg.alt=b.dataset.l==='hi'?'Fix report in Hindi: आपने क्या ठीक किया?':'Fix report: what did you fix? with six large options';
+    }); });
+  }
+
+  // 12 dashboard tabs
+  var dt=document.getElementById('qcDash');
+  if(dt){
+    var di=document.getElementById('qcDashImg'), dc=document.getElementById('qcDashCap'), tb=[].slice.call(dt.querySelectorAll('[role=tab]'));
+    tb.forEach(function(b){ var im=new Image(); im.src=b.dataset.src; b.addEventListener('click',function(){
+      tb.forEach(function(x){ x.setAttribute('aria-selected',String(x===b)); });
+      di.src=b.dataset.src; di.alt='QC Alert dashboard: '+b.textContent; dc.textContent=b.dataset.cap;
     }); });
   }
 
