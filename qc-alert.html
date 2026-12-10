@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Tanish Maheshwari TM logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tanishmaheshwary.com/og-image-2.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
 <title>QC Alert Case Study</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><!-- draft: remove once placeholders are filled and the page is linked from home -->
@@ -703,6 +703,90 @@
 @media (max-width:980px){.qc-f__vis:has(.qc-f__esc){grid-template-columns:1fr}.qc-f__esc .qc-esc{min-height:0}}
 @media (max-width:620px){.qc-ph2 figcaption{white-space:normal}}
 
+/* v6 design system band */
+.qc-dsx{--x-bg:#000;--x-card:#19191c;--x-card2:#242428;--x-ink:#f5f5f7;--x-sub:#9b9ba5;--x-line:#2a2a30;--x-lime:#d4ff3a;--x-onlime:#0b0b0c;--x-vio:#7b5cff;--x-red:#ef6b63;--x-redbg:#2a1c1b;
+  font-family:"DM Sans",var(--sans);background:var(--x-bg);color:var(--x-ink);border-top:0;margin-right:calc(-1 * clamp(20px,3vw,44px));padding:clamp(34px,5vw,64px) clamp(20px,4vw,56px) clamp(34px,5vw,56px);border-radius:32px 0 0 32px;transition:background .5s ease,color .5s ease}
+.qc-dsx[data-mode="day"]{--x-bg:#f2f2f5;--x-card:#ffffff;--x-card2:#e7e7ec;--x-ink:#0b0b0c;--x-sub:#5d5d66;--x-line:#dcdce2;--x-lime:#c6f432;--x-vio:#6a46ff;--x-red:#d9473c;--x-redbg:#fbe7e5}
+.qc-dsx *{transition:background-color .5s ease,color .5s ease,border-color .5s ease}
+.qc-dsx__top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.qc-dsx .eyebrow{color:var(--x-lime)}
+.qc-dsx[data-mode="day"] .eyebrow{color:var(--x-vio)}
+.qc-dsx__mode{display:inline-flex;padding:4px;border-radius:999px;background:var(--x-card)}
+.qc-dsx__mode button{border:0;background:none;font:500 13.5px "DM Sans",var(--sans);color:var(--x-sub);padding:8px 16px;border-radius:999px;cursor:pointer}
+.qc-dsx__mode button[aria-pressed="true"]{background:var(--x-ink);color:var(--x-bg)}
+.qc-dsx__h{margin-top:22px;font-weight:600;font-size:clamp(38px,6.2vw,84px);line-height:.98;letter-spacing:-0.045em;max-width:13ch}
+.qc-dsx__h em{font-style:normal;color:var(--x-sub)}
+.qc-dsx__lede{margin-top:22px;max-width:56ch;font-size:16.5px;line-height:1.55;color:var(--x-sub)}
+.qc-dsx__k{margin-top:clamp(48px,6vw,72px);margin-bottom:18px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--x-sub);display:flex;align-items:center;gap:14px}
+.qc-dsx__k::after{content:"";flex:1;height:1px;background:var(--x-line)}
+.qc-sw{display:flex;gap:10px;height:clamp(240px,26vw,300px)}
+.qc-sw__i{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;border:0;cursor:pointer;border-radius:26px;background:var(--c);color:var(--o);padding:20px;overflow:hidden;transition:flex .55s cubic-bezier(.2,.8,.2,1),background-color .5s ease}
+.qc-sw__i.is-on{flex:3.2}
+.qc-sw__i b{font-weight:600;font-size:clamp(18px,1.8vw,24px);letter-spacing:-0.02em}
+.qc-sw__m{font-size:clamp(28px,3.4vw,46px);font-weight:600;letter-spacing:-0.04em;line-height:1;margin-top:4px;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease;max-height:0}
+.qc-sw__i small{font-size:14px;line-height:1.45;max-width:34ch;margin-top:10px;opacity:0;max-height:0;transition:opacity .4s ease}
+.qc-sw__i code{position:absolute;top:20px;left:20px;font-family:var(--mono);font-size:11.5px;opacity:.75}
+.qc-sw__i.is-on .qc-sw__m{opacity:1;transform:none;max-height:2em;margin-bottom:2px}
+.qc-sw__i.is-on small{opacity:.85;max-height:6em}
+.qc-sw__i:last-child{box-shadow:inset 0 0 0 1px var(--x-line)}
+.qc-ty{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.qc-ty__big span{display:block;font-weight:500;font-size:clamp(110px,15vw,210px);line-height:.85;letter-spacing:-0.06em;font-variant-numeric:tabular-nums}
+.qc-ty__big small{display:block;margin-top:18px;max-width:34ch;font-size:14.5px;line-height:1.5;color:var(--x-sub)}
+.qc-ty__scale{margin:0;padding:0;list-style:none}
+.qc-ty__scale li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--x-line);line-height:1.2}
+.qc-ty__scale li span{flex:none;font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.06em;color:var(--x-sub)}
+.qc-pg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.qc-pg__col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.qc-pg__row{display:flex;flex-wrap:wrap;gap:10px}
+.qc-pill{height:48px;border:0;border-radius:999px;padding:0 22px;font:500 15px "DM Sans",var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease}
+.qc-pill:active{transform:scale(.96)}
+.qc-pill--ink{background:var(--x-ink);color:var(--x-bg)}
+.qc-pill--lime{background:var(--x-lime);color:#0b0b0c}
+.qc-pill--red{background:var(--x-red);color:#0b0b0c}
+.qc-pill--red i{width:7px;height:7px;border-radius:50%;background:#0b0b0c}
+.qc-pg__chips{display:flex;flex-wrap:wrap;gap:8px}
+.qc-pg__chips button{width:48px;height:48px;border-radius:14px;border:1px solid var(--x-line);background:var(--x-card);color:var(--x-ink);font:500 15px "DM Sans",var(--sans);cursor:pointer}
+.qc-pg__chips button.is-on{background:var(--x-lime);border-color:var(--x-lime);color:#0b0b0c}
+.qc-pg__ans{display:flex;flex-direction:column;gap:8px}
+.qc-pg__ans button{min-height:48px;text-align:left;border-radius:14px;border:1px solid var(--x-line);background:var(--x-card);color:var(--x-ink);padding:0 16px;font:400 15px "DM Sans",var(--sans);cursor:pointer}
+.qc-pg__ans button.is-on{background:var(--x-ink);color:var(--x-bg);border-color:var(--x-ink)}
+.qc-al{border-radius:26px;background:var(--x-redbg);padding:22px 24px 24px;transition:background-color .4s ease}
+.qc-al__k{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--x-sub)}
+.qc-al__k i{width:8px;height:8px;border-radius:50%;background:var(--x-red)}
+.qc-al__n{margin-top:10px;font-weight:500;font-size:84px;line-height:.9;letter-spacing:-0.05em}
+.qc-al__t{margin-top:10px;font-size:15px;color:var(--x-sub);font-variant-numeric:tabular-nums}
+.qc-al__bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:20px}
+.qc-al__bar i{height:4px;border-radius:4px;background:var(--x-card2)}
+.qc-al__bar i:first-child{background:var(--x-red)}
+.qc-al.is-owned{background:var(--x-card)}
+.qc-al.is-owned .qc-al__k i,.qc-al.is-owned .qc-al__bar i:first-child,.qc-al.is-owned .qc-al__bar i:nth-child(2){background:var(--x-lime)}
+.qc-pg__note{font-size:13.5px;line-height:1.5;color:var(--x-sub)}
+.qc-pr{margin:clamp(48px,6vw,72px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--x-line)}
+.qc-pr li{position:relative;padding:22px 18px 0 0}
+.qc-pr li+li{padding-left:18px;border-left:1px solid var(--x-line)}
+.qc-pr b{display:block;font-weight:500;font-size:clamp(34px,3.6vw,52px);letter-spacing:-0.045em;line-height:1;color:var(--x-lime)}
+.qc-dsx[data-mode="day"] .qc-pr b{color:var(--x-vio)}
+.qc-pr b small{font-size:.45em;letter-spacing:-0.01em;margin-left:2px}
+.qc-pr span{display:block;margin-top:10px;font-size:14px;line-height:1.5;color:var(--x-sub)}
+.qc-dsx__foot{margin-top:36px}
+.qc-dsx__foot a{color:var(--x-ink);font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){.qc-pr{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.qc-pr li:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:720px){
+  .qc-dsx{margin-left:calc(-1 * clamp(20px,3vw,44px));border-radius:0}
+  .qc-sw{flex-direction:column;height:auto}
+  .qc-sw__i{flex:none;min-height:64px;justify-content:center}
+  .qc-sw__i.is-on{flex:none;min-height:190px;justify-content:flex-end}
+  .qc-sw__i code{top:auto;bottom:auto;right:20px;left:auto}
+  .qc-sw__i.is-on code{top:20px}
+  .qc-ty,.qc-pg{grid-template-columns:1fr}
+}
+.qc-sw__i{font-family:"DM Sans",var(--sans)}
+.qc-dsx__h em:first-of-type{color:var(--x-lime)}
+.qc-dsx__h em:last-of-type{color:var(--x-vio)}
+.qc-dsx[data-mode="day"] .qc-dsx__h em:first-of-type{color:#5a7d00}
+.qc-al__bar i{background:rgba(255,255,255,.12)}
+.qc-dsx[data-mode="day"] .qc-al__bar i{background:rgba(0,0,0,.1)}
+
 .qc-dash{font-family:var(--sans);font-weight:500;margin:0 .04em}
 .qc-phx{aspect-ratio:21/8;border:0;border-radius:16px}
 
@@ -1117,12 +1201,63 @@
       </section>
 
       <!-- SYSTEM -->
-      <section id="system" class="sec">
-        <div class="eyebrow">14 · Design system</div>
-        <h2 class="sec__h">One language for the floor and the desk.</h2>
-        <p class="prose">24 colour tokens with night and day modes, 9 text styles and 12 components, shared by the phone and the dashboard. <mark class="hl">Red appears only when something on the floor is wrong.</mark></p>
-        <figure class="qc-fig"><img class="qc-win qc-dsb" src="qc/ds-board.webp" alt="QC Alert design system: colour, typography, actions, navigation, content and four principles" loading="lazy">
-          <figcaption class="cap">Lime means now, violet means data, red means a fault. <a class="qc-link" href="https://www.figma.com/design/gvZvoffoiIbH3P771YH0II" target="_blank" rel="noopener">See the file in Figma ↗</a></figcaption></figure>
+      <section id="system" class="sec qc-dsx" data-mode="night">
+        <div class="qc-dsx__top">
+          <div class="eyebrow">14 · Design system</div>
+          <div class="qc-dsx__mode" role="group" aria-label="Theme"><button type="button" aria-pressed="true" data-m="night">Night</button><button type="button" aria-pressed="false" data-m="day">Day</button></div>
+        </div>
+        <h2 class="qc-dsx__h">One language for <em>the floor</em> and <em>the desk.</em></h2>
+        <p class="qc-dsx__lede">The supervisor’s phone and the QC dashboard are built from the same 24 tokens, 9 text styles and 12 components. Every rule below exists for someone on a noisy mill floor. Switch to Day: same tokens, switched.</p>
+
+        <div class="qc-dsx__k">Colour · four colours, four meanings</div>
+        <div class="qc-sw" id="qcSw">
+          <button type="button" class="qc-sw__i is-on" style="--c:#D4FF3A;--o:#0b0b0c"><b>Lime</b><span class="qc-sw__m">means now</span><small>Live status and “I’m fixing it”. The one thing to act on.</small><code>#D4FF3A</code></button>
+          <button type="button" class="qc-sw__i" style="--c:#7B5CFF;--o:#fff"><b>Violet</b><span class="qc-sw__m">means data</span><small>Charts, counts and people. Never an alarm.</small><code>#7B5CFF</code></button>
+          <button type="button" class="qc-sw__i" style="--c:#EF6B63;--o:#0b0b0c"><b>Red</b><span class="qc-sw__m">means a fault</span><small>Only when something on the floor is wrong. Nowhere else.</small><code>#EF6B63</code></button>
+          <button type="button" class="qc-sw__i" style="--c:#19191C;--o:#F5F5F7"><b>Charcoal</b><span class="qc-sw__m">means calm</span><small>Every card. No borders: depth comes from surface steps.</small><code>#19191C</code></button>
+        </div>
+
+        <div class="qc-dsx__k">Type · DM Sans, numbers lead</div>
+        <div class="qc-ty">
+          <div class="qc-ty__big"><span id="qcTyClock">3:00</span><small>A frame number or a time is the biggest thing on any screen. Plain, no badge.</small></div>
+          <ol class="qc-ty__scale">
+            <li style="font-size:28px;font-weight:600">Active issues<span>28 · Page title</span></li>
+            <li style="font-size:20px;font-weight:600">Alerts per day<span>20 · Section</span></li>
+            <li style="font-size:15px;font-weight:600">Frame 9 · Twist test failed<span>15 · Card title</span></li>
+            <li style="font-size:15px">Every frame is running normally.<span>15 · Body</span></li>
+            <li style="font-size:12px;font-weight:500;letter-spacing:.06em">A SHIFT · KRISH<span>12 · Label</span></li>
+          </ol>
+        </div>
+
+        <div class="qc-dsx__k">Components · try them</div>
+        <div class="qc-pg">
+          <div class="qc-pg__col">
+            <div class="qc-pg__row">
+              <button type="button" class="qc-pill qc-pill--ink">Confirm</button>
+              <button type="button" class="qc-pill qc-pill--lime" id="qcPgOwn">I’m fixing it</button>
+              <button type="button" class="qc-pill qc-pill--red"><i></i>Report a failed test</button>
+            </div>
+            <div class="qc-pg__chips" id="qcPgChips"><button type="button">7</button><button type="button">8</button><button type="button" class="is-on">9</button><button type="button">10</button><button type="button">11</button><button type="button">12</button></div>
+            <div class="qc-pg__ans" id="qcPgAns"><button type="button">Yarn looks thick or uneven</button><button type="button" class="is-on">Ends breaking often</button><button type="button">Machine noise or vibration</button></div>
+          </div>
+          <div class="qc-pg__col">
+            <div class="qc-al" id="qcPgAlert">
+              <div class="qc-al__k"><i></i><span id="qcPgState">Frame · critical</span></div>
+              <div class="qc-al__n">9</div>
+              <div class="qc-al__t">Twist test failed · <span id="qcPgAgo">0:00</span> ago</div>
+              <div class="qc-al__bar"><i style="width:25%"></i><i></i><i></i><i></i></div>
+            </div>
+            <p class="qc-pg__note">Tap “I’m fixing it”: the card turns from red to lime. One owner, one colour change.</p>
+          </div>
+        </div>
+
+        <ul class="qc-pr">
+          <li><b>48<small>px</small></b><span>Smallest tap target. Works with gloves and one busy hand.</span><i class="qc-pr__tap"></i></li>
+          <li><b>22–32<small>px</small></b><span>Card corners. No borders, depth from surface steps.</span></li>
+          <li><b>1<small> red</small></b><span>Red appears only when something on the floor is wrong.</span></li>
+          <li><b>2<small> modes</small></b><span>Night by default for the floor. Day is the same tokens, switched.</span></li>
+        </ul>
+        <p class="qc-dsx__foot"><a href="https://www.figma.com/design/gvZvoffoiIbH3P771YH0II" target="_blank" rel="noopener">See the design system in Figma ↗</a></p>
       </section>
 
       <!-- 13 -->
@@ -1318,6 +1453,20 @@ if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
         b.querySelector('i').style.transform='scaleX('+(on?Math.min(1,(t-a)/(e-a)):0)+')'; }); };
     vid.addEventListener('timeupdate',tick);
     cb.forEach(function(b){ b.addEventListener('click',function(){ vid.currentTime=+b.dataset.t+0.05; vid.play(); tick(); }); });
+  }
+
+  // 14 design system
+  var dsx=document.getElementById('system');
+  if(dsx&&dsx.classList.contains('qc-dsx')){
+    var mb=[].slice.call(dsx.querySelectorAll('.qc-dsx__mode button'));
+    mb.forEach(function(b){ b.addEventListener('click',function(){ mb.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); dsx.dataset.mode=b.dataset.m; }); });
+    var sw=[].slice.call(dsx.querySelectorAll('.qc-sw__i'));
+    sw.forEach(function(b){ ['mouseenter','focus','click'].forEach(function(ev){ b.addEventListener(ev,function(){ sw.forEach(function(x){x.classList.toggle('is-on',x===b);}); }); }); });
+    var pick=function(id){ var g=document.getElementById(id); if(!g)return; var bs=[].slice.call(g.querySelectorAll('button')); bs.forEach(function(b){ b.addEventListener('click',function(){ bs.forEach(function(x){x.classList.toggle('is-on',x===b);}); }); }); };
+    pick('qcPgChips'); pick('qcPgAns');
+    var al=document.getElementById('qcPgAlert'), own=document.getElementById('qcPgOwn'), st=document.getElementById('qcPgState'), ago=document.getElementById('qcPgAgo'), sec=0, owned=false;
+    setInterval(function(){ sec=(sec+1)%600; ago.textContent=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2); },1000);
+    own.addEventListener('click',function(){ owned=!owned; al.classList.toggle('is-owned',owned); st.textContent=owned?'Fixing · Krish':'Frame · critical'; own.textContent=owned?'Undo':'I’m fixing it'; });
   }
 
   // 12 escalation slider
