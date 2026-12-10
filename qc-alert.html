@@ -787,6 +787,50 @@
 .qc-al__bar i{background:rgba(255,255,255,.12)}
 .qc-dsx[data-mode="day"] .qc-al__bar i{background:rgba(0,0,0,.1)}
 
+/* v7 compact */
+.qc-dsx{padding:clamp(28px,3.6vw,44px) clamp(20px,3.4vw,44px)}
+.qc-dsx__h{margin-top:16px;font-size:clamp(30px,3.6vw,48px);line-height:1.02;letter-spacing:-0.04em;max-width:none}
+.qc-dsx__lede{margin-top:12px;font-size:15px}
+.qc-dsx__k{margin-top:34px;margin-bottom:14px}
+.qc-sw{height:clamp(150px,15vw,180px);gap:8px}
+.qc-sw__i{border-radius:20px;padding:16px}
+.qc-sw__i code{top:16px;left:16px;font-size:10.5px}
+.qc-sw__i b{font-size:clamp(15px,1.4vw,18px)}
+.qc-sw__m{font-size:clamp(22px,2.4vw,30px)}
+.qc-sw__i small{font-size:13px;margin-top:6px}
+.qc-sw__i.is-on{flex:2.6}
+.qc-dsx__two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.qc-ty{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.qc-ty__big span{font-size:clamp(64px,7vw,96px);line-height:.9}
+.qc-ty__scale li{padding:8px 0;gap:8px}
+.qc-ty__scale li:first-child{border-top:0}
+.qc-ty__scale li span{font-size:10px}
+.qc-dsx__two .qc-pg__row{gap:8px}
+.qc-dsx__two .qc-pill{height:44px;padding:0 18px;font-size:14px}
+.qc-dsx__two .qc-pg__chips{margin-top:10px;gap:6px}
+.qc-dsx__two .qc-pg__chips button{width:44px;height:44px;border-radius:12px;font-size:14px}
+.qc-al{margin-top:10px;border-radius:18px;padding:14px 16px}
+.qc-al__k{font-size:13.5px;color:var(--x-ink);font-weight:500}
+.qc-al__k em{margin-left:auto;font-style:normal;font-weight:400;color:var(--x-sub);font-variant-numeric:tabular-nums}
+.qc-al__t{margin-top:4px;font-size:13px}
+.qc-al__bar{margin-top:12px}
+.qc-pr{margin-top:34px}
+.qc-pr li{padding-top:16px}
+.qc-pr b{font-size:clamp(24px,2.4vw,32px)}
+.qc-pr span{margin-top:6px;font-size:13px;line-height:1.45}
+.qc-dsx__foot{margin-top:24px}
+@media (max-width:980px){.qc-dsx__two{grid-template-columns:1fr}}
+@media (max-width:720px){.qc-sw__i.is-on{min-height:140px}.qc-sw__i{min-height:52px}.qc-ty{grid-template-columns:1fr}}
+.qc-ty__scale li{white-space:nowrap}
+.qc-ty__big span{font-size:clamp(60px,6vw,84px)}
+@media (max-width:720px){
+  .qc-sw{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:8px}
+  .qc-sw__i,.qc-sw__i.is-on{min-height:118px;justify-content:flex-end;flex:none}
+  .qc-sw__i code,.qc-sw__i.is-on code{top:14px;left:14px;right:auto;bottom:auto;width:auto}
+  .qc-sw__i .qc-sw__m{opacity:1;transform:none;max-height:2em;font-size:16px;letter-spacing:-0.01em;font-weight:500;margin-top:2px}
+  .qc-sw__i small,.qc-sw__i.is-on small{display:none}
+}
+
 .qc-dash{font-family:var(--sans);font-weight:500;margin:0 .04em}
 .qc-phx{aspect-ratio:21/8;border:0;border-radius:16px}
 
@@ -1207,7 +1251,7 @@
           <div class="qc-dsx__mode" role="group" aria-label="Theme"><button type="button" aria-pressed="true" data-m="night">Night</button><button type="button" aria-pressed="false" data-m="day">Day</button></div>
         </div>
         <h2 class="qc-dsx__h">One language for <em>the floor</em> and <em>the desk.</em></h2>
-        <p class="qc-dsx__lede">The supervisor’s phone and the QC dashboard are built from the same 24 tokens, 9 text styles and 12 components. Every rule below exists for someone on a noisy mill floor. Switch to Day: same tokens, switched.</p>
+        <p class="qc-dsx__lede">24 tokens, 9 text styles and 12 components, shared by the phone and the dashboard. Built for a noisy mill floor.</p>
 
         <div class="qc-dsx__k">Colour · four colours, four meanings</div>
         <div class="qc-sw" id="qcSw">
@@ -1217,37 +1261,32 @@
           <button type="button" class="qc-sw__i" style="--c:#19191C;--o:#F5F5F7"><b>Charcoal</b><span class="qc-sw__m">means calm</span><small>Every card. No borders: depth comes from surface steps.</small><code>#19191C</code></button>
         </div>
 
-        <div class="qc-dsx__k">Type · DM Sans, numbers lead</div>
-        <div class="qc-ty">
-          <div class="qc-ty__big"><span id="qcTyClock">3:00</span><small>A frame number or a time is the biggest thing on any screen. Plain, no badge.</small></div>
-          <ol class="qc-ty__scale">
-            <li style="font-size:28px;font-weight:600">Active issues<span>28 · Page title</span></li>
-            <li style="font-size:20px;font-weight:600">Alerts per day<span>20 · Section</span></li>
-            <li style="font-size:15px;font-weight:600">Frame 9 · Twist test failed<span>15 · Card title</span></li>
-            <li style="font-size:15px">Every frame is running normally.<span>15 · Body</span></li>
-            <li style="font-size:12px;font-weight:500;letter-spacing:.06em">A SHIFT · KRISH<span>12 · Label</span></li>
-          </ol>
-        </div>
-
-        <div class="qc-dsx__k">Components · try them</div>
-        <div class="qc-pg">
-          <div class="qc-pg__col">
+        <div class="qc-dsx__two">
+          <div>
+            <div class="qc-dsx__k">Type · numbers lead</div>
+            <div class="qc-ty">
+              <div class="qc-ty__big"><span>3:00</span></div>
+              <ol class="qc-ty__scale">
+                <li style="font-size:20px;font-weight:600">Active issues<span>28</span></li>
+                <li style="font-size:15px;font-weight:600">Frame 9 · Twist test failed<span>15</span></li>
+                <li style="font-size:14px">Every frame is running normally.<span>15</span></li>
+                <li style="font-size:11.5px;font-weight:500;letter-spacing:.06em">A SHIFT · KRISH<span>12</span></li>
+              </ol>
+            </div>
+          </div>
+          <div>
+            <div class="qc-dsx__k">Components · try them</div>
             <div class="qc-pg__row">
               <button type="button" class="qc-pill qc-pill--ink">Confirm</button>
               <button type="button" class="qc-pill qc-pill--lime" id="qcPgOwn">I’m fixing it</button>
-              <button type="button" class="qc-pill qc-pill--red"><i></i>Report a failed test</button>
+              <button type="button" class="qc-pill qc-pill--red"><i></i>Report</button>
             </div>
             <div class="qc-pg__chips" id="qcPgChips"><button type="button">7</button><button type="button">8</button><button type="button" class="is-on">9</button><button type="button">10</button><button type="button">11</button><button type="button">12</button></div>
-            <div class="qc-pg__ans" id="qcPgAns"><button type="button">Yarn looks thick or uneven</button><button type="button" class="is-on">Ends breaking often</button><button type="button">Machine noise or vibration</button></div>
-          </div>
-          <div class="qc-pg__col">
             <div class="qc-al" id="qcPgAlert">
-              <div class="qc-al__k"><i></i><span id="qcPgState">Frame · critical</span></div>
-              <div class="qc-al__n">9</div>
-              <div class="qc-al__t">Twist test failed · <span id="qcPgAgo">0:00</span> ago</div>
-              <div class="qc-al__bar"><i style="width:25%"></i><i></i><i></i><i></i></div>
+              <div class="qc-al__k"><i></i><span id="qcPgState">Frame 9 · critical</span><em id="qcPgAgo">0:00</em></div>
+              <div class="qc-al__t">Twist test failed. Tap “I’m fixing it” to own it.</div>
+              <div class="qc-al__bar"><i></i><i></i><i></i><i></i></div>
             </div>
-            <p class="qc-pg__note">Tap “I’m fixing it”: the card turns from red to lime. One owner, one colour change.</p>
           </div>
         </div>
 
@@ -1463,10 +1502,10 @@ if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
     var sw=[].slice.call(dsx.querySelectorAll('.qc-sw__i'));
     sw.forEach(function(b){ ['mouseenter','focus','click'].forEach(function(ev){ b.addEventListener(ev,function(){ sw.forEach(function(x){x.classList.toggle('is-on',x===b);}); }); }); });
     var pick=function(id){ var g=document.getElementById(id); if(!g)return; var bs=[].slice.call(g.querySelectorAll('button')); bs.forEach(function(b){ b.addEventListener('click',function(){ bs.forEach(function(x){x.classList.toggle('is-on',x===b);}); }); }); };
-    pick('qcPgChips'); pick('qcPgAns');
+    pick('qcPgChips');
     var al=document.getElementById('qcPgAlert'), own=document.getElementById('qcPgOwn'), st=document.getElementById('qcPgState'), ago=document.getElementById('qcPgAgo'), sec=0, owned=false;
     setInterval(function(){ sec=(sec+1)%600; ago.textContent=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2); },1000);
-    own.addEventListener('click',function(){ owned=!owned; al.classList.toggle('is-owned',owned); st.textContent=owned?'Fixing · Krish':'Frame · critical'; own.textContent=owned?'Undo':'I’m fixing it'; });
+    own.addEventListener('click',function(){ owned=!owned; al.classList.toggle('is-owned',owned); st.textContent=owned?'Frame 9 · fixing · Krish':'Frame 9 · critical'; own.textContent=owned?'Undo':'I’m fixing it'; });
   }
 
   // 12 escalation slider
