@@ -914,6 +914,32 @@
 .qc-flow__vis{height:clamp(260px,26vw,340px)}
 @media (max-width:620px){.qc-flow__vis{height:260px}}
 
+/* v9 */
+.qc-pick{background:none;padding:0;border-radius:0;border-top:1px solid var(--ink);padding-top:20px;text-align:left}
+.qc-pick__vis,.qc-pick__vis.is-wide{background:none;padding:0;margin-top:18px;justify-content:flex-start;gap:clamp(14px,2.4vw,28px)}
+.qc-pick__vis img{height:auto;width:0;flex:0 1 260px;max-width:none;border-radius:28px;border:6px solid #111;box-shadow:0 26px 50px -28px rgba(0,0,0,.55)}
+.qc-pick__vis.is-wide img{flex:1 1 0;border-radius:12px;border-width:3px}
+.qc-pick .qc-pc{display:block;margin-top:18px}
+.qc-pick__lang{margin:14px 0 0;background:var(--panel)}
+.qc-cons{display:block;background:none;padding:0;border-radius:0;margin-top:40px}
+.qc-cons__txt{max-width:60ch}
+.qc-cons__g{margin-top:18px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.qc-cons__dash{margin:0}
+.qc-cons__dash img{display:block;width:100%;height:auto;border-radius:14px;background:#000;box-shadow:0 24px 50px -30px rgba(0,0,0,.55)}
+.qc-cons__dash figcaption{margin-top:10px;font-size:13px;color:var(--sub)}
+.qc-esc__chain li.is-ping{animation:qcPing .7s ease}
+@keyframes qcPing{0%{transform:scale(1)}35%{transform:scale(1.06);box-shadow:0 0 0 4px rgba(239,107,99,.35)}100%{transform:scale(1)}}
+.qc-flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,44px) clamp(14px,2vw,22px)}
+.qc-flow{display:block}
+.qc-flow__vis{height:clamp(240px,24vw,320px);padding:clamp(20px,2.6vw,30px) clamp(16px,2vw,24px) 0;gap:clamp(10px,1.4vw,16px)}
+.qc-flow__vis img{width:40%}
+.qc-flow.is-wide .qc-flow__vis{align-items:flex-start}
+.qc-flow__txt{margin-top:14px}
+.qc-flow__txt h4{margin-top:4px;font-size:17px}
+.qc-flow__txt p{margin-top:4px;font-size:14px}
+@media (max-width:980px){.qc-cons__g{grid-template-columns:1fr}}
+@media (max-width:620px){.qc-flows{grid-template-columns:1fr}.qc-pick__vis img{flex:1 1 0}}
+
 .qc-dash{font-family:var(--sans);font-weight:500;margin:0 .04em}
 .qc-phx{aspect-ratio:21/8;border:0;border-radius:16px}
 
@@ -935,7 +961,7 @@
 <div class="page">
   <header class="qc-cover">
     <div class="qc-cover__txt">
-      <div class="qc-cover__eye"><i></i>Case study · Studio III, Enterprise Products</div>
+      <div class="qc-cover__eye"><i></i>Case study · Maral Overseas</div>
       <div class="qc-cover__title">QC Alert</div>
       <p class="qc-cover__pitch">Making sure a failed yarn test reaches the right person, <span>before more bad yarn is made.</span></p>
     </div>
@@ -948,7 +974,7 @@
 
     <aside class="side">
       <h1 class="side__title">QC Alert</h1>
-      <div class="side__rt">Case study · Studio III</div>
+      <div class="side__rt">Case study · Maral Overseas</div>
       <div class="side__tags">
         <span>UX research</span>
         <span>Service design</span>
@@ -983,11 +1009,11 @@
       <section id="brief" class="sec qc-briefsec">
         <div class="eyebrow">Project brief</div>
         <h2 class="sec__h">Get a failed test to the right person, fast.</h2>
-        <p class="prose">At a yarn spinning mill, a failed lab test travels by phone. Nobody owns it, and the machine keeps making bad yarn. We designed a phone app that alerts, assigns and closes every fault, and a dashboard that keeps the record.</p>
+        <p class="prose">Maral Overseas asked us for a system that stops quality faults from delaying deliveries, because every late order costs them a penalty. Today a failed lab test travels by phone, nobody owns it, and the machine keeps making bad yarn. We designed a phone app that alerts, assigns and closes every fault, and a dashboard that keeps the record.</p>
         <div class="qc-meta">
           <div><span>Role</span><p>Research, interaction and UI design, design system, coded prototype</p></div>
           <div><span>Team</span><p>Tanish Maheshwari (me)<br>Mannur Thishya<br>Yagna Khandelwal<br>Ishita Sharma</p></div>
-          <div><span>Context</span><p>Studio III, Enterprise Products<br>Interaction Design, UID Gandhinagar</p></div>
+          <div><span>Client</span><p>Maral Overseas<br>Yarn spinning mill, India</p></div>
           <div><span>Skills</span><p>Field research<br>Service design<br>Mobile and dashboard UI<br>Prototyping in code</p></div>
         </div>
         <div class="qc-imp"><span class="qc-k">Impact, in the prototype</span>
@@ -1003,7 +1029,7 @@
       <section id="began" class="hook">
         <div class="eyebrow">01 · Where it all began</div>
         <h2 class="hook__h">A failed test travels by phone. The machine keeps running.</h2>
-        <p class="prose">Studio III asked for an enterprise product in manufacturing. We chose a yarn spinning mill, because <mark class="hl">yarn is the first step of every garment</mark>. If the yarn is wrong, everything after it is wrong.</p>
+        <p class="prose">Maral Overseas spins yarn for garment brands, and pays a penalty for every late delivery. Their ask was simple: <mark class="hl">no more delays caused by quality faults</mark>. Yarn is the first step of every garment, so if the yarn is wrong, everything after it is wrong.</p>
         <ol class="qc-chain" aria-label="Cotton to clothing">
           <li>Cotton</li><li class="is-on">Yarn</li><li>Fabric</li><li>Garment</li><li>You</li>
         </ol>
@@ -1242,8 +1268,10 @@
             <figure class="qc-pick__vis"><img src="qc/scr-takeover.webp?v=2" alt="Final full-screen alert" loading="lazy"><img src="qc/scr-fixing.webp?v=2" alt="Final fixing screen with timer" loading="lazy"></figure>
             <ul class="qc-pc"><li class="is-p">One moment of ownership: the escalation stops, a timer starts</li><li class="is-p">Every timing in the record is measured from that tap</li><li class="is-p">Red takes over the screen only for critical fails</li></ul>
           </div>
-          <div class="qc-cons"><div class="qc-cons__txt"><span class="qc-pick__k">Design consideration</span><h4>What if nobody taps?</h4><p>The alert climbs the chain the mill already uses by phone, only timed and automatic. Drag the clock.</p></div>
-            <div class="qc-cons__vis"><div class="qc-esc" id="qcEsc">
+          <div class="qc-cons">
+            <div class="qc-cons__txt"><span class="qc-pick__k">Design consideration</span><h4>What if nobody taps?</h4><p>The alert climbs the chain the mill already uses by phone, only timed and automatic. Every hop lands in the dashboard’s message log.</p></div>
+            <div class="qc-cons__g">
+              <div class="qc-cons__vis"><div class="qc-esc" id="qcEsc">
                 <div class="qc-esc__clock"><b id="qcEscT">0<span>:00</span></b><p id="qcEscW">Nobody has tapped yet. Alerted: Krish, the shift supervisor.</p></div>
                 <input type="range" min="0" max="25" step="1" value="0" id="qcEscR" aria-label="Minutes since the alert">
                 <ol class="qc-esc__chain">
@@ -1253,7 +1281,10 @@
                   <li data-at="20"><span>20 min</span>Plant head</li>
                 </ol>
                 <button type="button" class="qc-esc__own" id="qcEscOwn">Krish taps “I’m fixing it”</button>
-</div></div></div>
+</div></div>
+              <figure class="qc-cons__dash"><img src="qc/scr-d-esc.webp" alt="Dashboard message log: the alert went to Krish at 09:40, Farhan at 09:45, Priya at 09:50 and Mohit at 10:00" loading="lazy"><figcaption>The same climb on the dashboard: Krish, Farhan, Priya, then Mohit with a call.</figcaption></figure>
+            </div>
+          </div>
         </article>
 
         <article class="qc-dq">
@@ -1314,21 +1345,21 @@
         <h2 class="sec__h">One failed test, from the lab to closed.</h2>
         <video class="qc-video" id="qcVid" src="qc/qc-flow.mp4?v=2" poster="qc/qc-flow-poster.webp?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the live prototype: a failed test is reported, alerted, fixed, re-tested and recorded"></video>
         <ol class="qc-ch" id="qcCh" aria-label="What happens in the video">
-          <li><button type="button" data-t="2.2" data-e="8.6"><span class="qc-ch__n">01 · Lab tester</span><b>Report</b><span>Rohan’s count test on Frame 12 reads 28.9, outside the limit. Frame, test, reading: sent.</span><i></i></button></li>
-          <li><button type="button" data-t="8.6" data-e="11.9"><span class="qc-ch__n">02 · Supervisor</span><b>Alert</b><span>Krish’s phone takes over, with sound. The dashboard shows the alert and starts counting.</span><i></i></button></li>
-          <li><button type="button" data-t="11.9" data-e="14.9"><span class="qc-ch__n">03 · Supervisor</span><b>I’m fixing it</b><span>One tap makes Krish the owner. The escalation stops and a fixing timer starts.</span><i></i></button></li>
-          <li><button type="button" data-t="14.9" data-e="19.8"><span class="qc-ch__n">04 · Supervisor</span><b>Fixed</b><span>When the frame runs right, he answers one question: what did you fix?</span><i></i></button></li>
-          <li><button type="button" data-t="19.8" data-e="26.35"><span class="qc-ch__n">05 · Lab tester</span><b>Re-test</b><span>Rohan re-tests: 30.0, within limit, so the alert closes. A fail would reopen it.</span><i></i></button></li>
-          <li><button type="button" data-t="26.35" data-e="30"><span class="qc-ch__n">06 · QC manager</span><b>On the record</b><span>Every message and answer lands in Priya’s dashboard: who was told, and when.</span><i></i></button></li>
+          <li><button type="button" data-t="2.0" data-e="8.0"><span class="qc-ch__n">01 · Lab tester</span><b>Report</b><span>Rohan’s count test on Frame 12 reads 28.9, outside the limit. Frame, test, reading: sent.</span><i></i></button></li>
+          <li><button type="button" data-t="8.0" data-e="11.2"><span class="qc-ch__n">02 · Supervisor</span><b>Alert</b><span>Krish’s phone takes over, with sound. The dashboard shows the alert and starts counting.</span><i></i></button></li>
+          <li><button type="button" data-t="11.2" data-e="14.2"><span class="qc-ch__n">03 · Supervisor</span><b>I’m fixing it</b><span>One tap makes Krish the owner. The escalation stops and a fixing timer starts.</span><i></i></button></li>
+          <li><button type="button" data-t="14.2" data-e="18.8"><span class="qc-ch__n">04 · Supervisor</span><b>Fixed</b><span>When the frame runs right, he answers one question: what did you fix?</span><i></i></button></li>
+          <li><button type="button" data-t="18.8" data-e="25.3"><span class="qc-ch__n">05 · Lab tester</span><b>Re-test</b><span>Rohan re-tests: 30.0, within limit, so the alert closes. A fail would reopen it.</span><i></i></button></li>
+          <li><button type="button" data-t="25.3" data-e="30"><span class="qc-ch__n">06 · QC manager</span><b>On the record</b><span>Every message and answer lands in Priya’s dashboard: who was told, and when.</span><i></i></button></li>
         </ol>
         <p class="cap">Tap a step to jump to it. <a class="qc-link" href="https://tanzolo96.github.io/Studio-3/#demo" target="_blank" rel="noopener">Try the prototype ↗</a></p>
         <div class="qc-flows">
-          <div class="qc-flow"><figure class="qc-flow__vis"><img src="qc/scr-lab-home.webp" alt="Lab home" loading="lazy"><img src="qc/scr-lab-report.webp?v=2" alt="Report a failed test" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Lab tester</span><h4>Report a failed test</h4><p>One big action. Frame, test, reading: the limit is shown, so only real fails are sent.</p></div></div>
-          <div class="qc-flow"><figure class="qc-flow__vis"><img src="qc/scr-takeover.webp?v=2" alt="Full-screen alert" loading="lazy"><img src="qc/scr-fixing.webp?v=2" alt="Fixing with timer" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Shift supervisor</span><h4>Get the alert, and own it</h4><p>The phone rings and takes over. One tap makes him the owner and starts the clock.</p></div></div>
-          <div class="qc-flow"><figure class="qc-flow__vis"><img src="qc/scr-fix-en.webp?v=2" alt="Fix report in English" loading="lazy"><img src="qc/scr-fix-hi.webp?v=2" alt="Fix report in Hindi" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Shift supervisor</span><h4>Report the fix</h4><p>One question, what did you fix, in English or Hindi. Everything else is optional.</p></div></div>
-          <div class="qc-flow"><figure class="qc-flow__vis"><img src="qc/scr-lab-sent.webp" alt="Lab follows the report live" loading="lazy"><img src="qc/scr-closed.webp?v=2" alt="Re-test passes, alert closed" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Lab tester</span><h4>Close it with a re-test</h4><p>The lab follows each report live. A pass closes the alert; a fail opens it again.</p></div></div>
-          <div class="qc-flow is-wide"><figure class="qc-flow__vis"><img src="qc/scr-d-overview.webp" alt="QC manager overview" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">QC manager</span><h4>See what is open, and who it waits on</h4><p>The live alert with its step, the month at a glance, and every message in the log.</p></div></div>
-          <div class="qc-flow is-wide"><figure class="qc-flow__vis"><img src="qc/scr-d-plant.webp" alt="Plant head overview" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Plant head</span><h4>Read the week as stories</h4><p>Top alerts as short cards: what failed, how fast someone started, how long the fix took.</p></div></div>
+          <div class="qc-flow"><figure class="qc-flow__vis"><img src="qc/scr-lab-home.webp" alt="Lab home" loading="lazy"><img src="qc/scr-lab-report.webp?v=2" alt="Report a failed test" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Lab tester</span><h4>Report a failed test</h4><p>Frame, test, reading. Sent.</p></div></div>
+          <div class="qc-flow"><figure class="qc-flow__vis"><img src="qc/scr-takeover.webp?v=2" alt="Full-screen alert" loading="lazy"><img src="qc/scr-fixing.webp?v=2" alt="Fixing with timer" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Shift supervisor</span><h4>Get the alert, own it</h4><p>One tap. The clock starts.</p></div></div>
+          <div class="qc-flow"><figure class="qc-flow__vis"><img src="qc/scr-fix-en.webp?v=2" alt="Fix report in English" loading="lazy"><img src="qc/scr-fix-hi.webp?v=2" alt="Fix report in Hindi" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Shift supervisor</span><h4>Report the fix</h4><p>One question, English or Hindi.</p></div></div>
+          <div class="qc-flow"><figure class="qc-flow__vis"><img src="qc/scr-lab-sent.webp" alt="Lab follows it live" loading="lazy"><img src="qc/scr-closed.webp?v=2" alt="Re-test passes" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Lab tester</span><h4>Close it with a re-test</h4><p>A pass closes it. A fail reopens it.</p></div></div>
+          <div class="qc-flow is-wide"><figure class="qc-flow__vis"><img src="qc/scr-d-overview.webp" alt="QC manager overview" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">QC manager</span><h4>See what is open</h4><p>The live alert, and who it waits on.</p></div></div>
+          <div class="qc-flow is-wide"><figure class="qc-flow__vis"><img src="qc/scr-d-plant.webp" alt="Plant head overview" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Plant head</span><h4>Read the week as stories</h4><p>Top alerts in plain sentences.</p></div></div>
         </div>
       </section>
 
@@ -1538,28 +1569,39 @@ if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
     own.addEventListener('click',function(){ owned=!owned; al.classList.toggle('is-owned',owned); st.textContent=owned?'Frame 9 · fixing · Krish':'Frame 9 · critical'; own.textContent=owned?'Undo':'I’m fixing it'; });
   }
 
-  // 12 escalation slider
+  // 12 escalation: plays by itself until someone touches it
   var esc=document.getElementById('qcEsc');
   if(esc){
     var r=document.getElementById('qcEscR'), t=document.getElementById('qcEscT'), w=document.getElementById('qcEscW'), own=document.getElementById('qcEscOwn');
     var steps=[].slice.call(esc.querySelectorAll('.qc-esc__chain li'));
-    var who=['Krish, the shift supervisor','Krish and the backup supervisor','Krish, the backup and Priya, QC manager','everyone, up to Mohit, plant head, with a call'];
-    var owned=false;
-    function upd(){
-      var m=+r.value, lvl=0;
+    var who=['Krish, the shift supervisor','Farhan, the backup supervisor','Priya, the QC manager','Mohit, the plant head, with a phone call'];
+    var owned=false, sec=0, auto=true, timer=null, lastLvl=-1, hold=0;
+    function paint(){
+      var m=Math.floor(sec/60), ss=Math.floor(sec%60), lvl=0;
+      r.value=Math.min(25,m);
       steps.forEach(function(s,i){ var on=m>=+s.dataset.at; s.classList.toggle('is-on',on); if(on) lvl=i; });
-      t.innerHTML=m+'<span>:00</span>';
-      if(owned){ w.textContent='Owned by Krish. Escalation stopped, fixing timer running.'; }
-      else w.textContent='Nobody has tapped yet. Alerted: '+who[lvl]+'.';
+      if(lvl!==lastLvl&&lastLvl!==-1&&lvl>lastLvl){ var li=steps[lvl]; li.classList.remove('is-ping'); void li.offsetWidth; li.classList.add('is-ping'); }
+      lastLvl=lvl;
+      t.innerHTML=m+'<span>:'+('0'+ss).slice(-2)+'</span>';
+      w.textContent=owned?'Krish owns it. The climb stops, and the fixing timer runs.':(lvl===0?'Alert sent to Krish, the shift supervisor.':'No answer. Now alerting '+who[lvl]+'.');
     }
-    r.addEventListener('input',function(){ if(owned){ owned=false; esc.classList.remove('is-owned'); own.textContent='Krish taps “I’m fixing it”'; } upd(); });
+    function tick(){
+      if(owned) return;
+      if(sec>=21*60){ hold++; if(hold>18){ hold=0; sec=0; lastLvl=-1; } paint(); return; }
+      sec+=15; paint();
+    }
+    function stopAuto(){ auto=false; if(timer){ clearInterval(timer); timer=null; } }
+    var started=false;
+    function start(){ if(started||!auto) return; started=true; timer=setInterval(tick,110); }
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting) start(); }); },{threshold:.4}).observe(esc); } else start();
+    r.addEventListener('input',function(){ stopAuto(); if(owned){ owned=false; esc.classList.remove('is-owned'); own.textContent='Krish taps “I’m fixing it”'; } sec=+r.value*60; paint(); });
     own.addEventListener('click',function(){
-      owned=!owned; esc.classList.toggle('is-owned',owned);
-      own.textContent=owned?'Reset':'Krish taps “I’m fixing it”';
-      if(!owned){ r.value=0; }
-      upd();
+      stopAuto(); owned=!owned; esc.classList.toggle('is-owned',owned);
+      own.textContent=owned?'Play it again':'Krish taps “I’m fixing it”';
+      if(!owned){ sec=0; lastLvl=-1; auto=true; started=false; start(); }
+      paint();
     });
-    upd();
+    paint();
   }
 })();
 </script>
