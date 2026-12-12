@@ -992,6 +992,34 @@
 .qc-ex__vis,.qc-ex__vis.is-wide{background:none!important;padding:0!important}
 @media (max-width:980px){.qc-ex.is-flip,.qc-ex.is-flip:not(:has(.is-wide)){grid-template-columns:1fr}.qc-ex.is-flip .qc-ex__vis{order:0;justify-content:flex-start}}
 
+/* v11 solid dominoes */
+.qc-dom__stage{height:clamp(220px,24vw,260px);display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px}
+.qc-dom__row{position:relative;height:150px;width:calc(4 * 28px + 3 * 64px + 150px)}
+.qc-dom__row::after{content:"";position:absolute;left:-30px;right:-10px;bottom:-1px;height:2px;border-radius:2px;background:rgba(0,0,0,.08)}
+.qc-d{position:absolute;bottom:0;left:calc(var(--i) * 92px);width:28px;height:140px;border-radius:6px;background:var(--fc,#fff);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),9px -7px 0 0 var(--sc,#d9d8d2),9px -7px 0 1px rgba(0,0,0,.05);transform-origin:100% 100%;transition:transform .42s cubic-bezier(.55,0,.8,.45);transition-delay:calc(var(--i) * .34s)}
+.qc-d::before,.qc-d::after{content:"";position:absolute;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--pip,#2b2a28)}
+.qc-d::before{top:28%}.qc-d::after{top:66%}
+.qc-d:nth-child(1){--fc:#6A46FF;--sc:#4b2bd0;--pip:#fff}
+.qc-d:nth-child(4){--fc:#f7d9d6;--sc:#e3aea8;--pip:#c9261b}
+.qc-dom.is-fall .qc-d{transform:rotate(27deg)}
+.qc-dom.is-fall .qc-d:nth-child(4){transform:rotate(90deg)}
+@media (max-width:620px){.qc-dom__row{transform:scale(.78);transform-origin:50% 100%}}
+/* v11 why ladder: one compact row */
+.qc-why{display:flex;align-items:stretch;max-width:none;margin-top:26px}
+.qc-why__s{flex:1 1 0;min-width:0;display:block;border-top:0;padding:14px 14px 16px;border-radius:14px;background:var(--panel)}
+.qc-why__k{display:block;padding-top:0;font-size:10px}
+.qc-why__t{margin-top:8px;font-size:clamp(14.5px,1.25vw,16.5px);line-height:1.3;letter-spacing:-0.01em}
+.qc-why__e{display:block;margin-top:6px;font-size:12.5px;line-height:1.45}
+.qc-why__s.is-origin{margin-top:0;padding:14px 14px 16px;flex-grow:1.35}
+.qc-why__q{flex:none;align-items:center;padding:0 4px;margin:0}
+.qc-why__q span{padding:3px 7px;font-size:10px;letter-spacing:.06em;text-transform:none}
+.qc-why__q span::before{content:none}
+.qc-why__q span::after{content:"→"}
+@media (max-width:900px){.qc-why{flex-direction:column}.qc-why__q{justify-content:flex-start;padding:4px 0 4px 14px}.qc-why__q span::after{content:"↓"}}
+.qc-dom.is-fall .qc-d{transform:rotate(33deg)}
+.qc-d{transition:transform .42s cubic-bezier(.55,0,.8,.45),box-shadow .42s ease;transition-delay:calc(var(--i) * .34s)}
+.qc-dom.is-fall .qc-d:nth-child(4){transform:rotate(90deg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),-7px -9px 0 0 var(--sc),-7px -9px 0 1px rgba(0,0,0,.05)}
+
 .qc-dash{font-family:var(--sans);font-weight:500;margin:0 .04em}
 .qc-phx{aspect-ratio:21/8;border:0;border-radius:16px}
 
@@ -1044,7 +1072,6 @@
         <a href="#journey">One failed test</a>
         <a href="#synthesis">Synthesis</a>
         <a href="#domino">The domino chain</a>
-        <a href="#choosing">Choosing the problem</a>
         <a href="#hmw">How might we</a>
         <a href="#turn">The turning point</a>
         <a href="#idea">Solution</a>
@@ -1157,13 +1184,13 @@
         <p class="prose">Every answer pointed further back in the plant, until there was nothing behind it.</p>
         <ol class="qc-why" id="qcWhy">
           <li class="qc-why__s"><span class="qc-why__k">Logistics</span><p class="qc-why__t">The order leaves late.</p><span class="qc-why__e">A penalty on every late delivery.</span></li>
-          <li class="qc-why__q" aria-hidden="true"><span>Why?</span></li>
+          <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
           <li class="qc-why__s"><span class="qc-why__k">Planning</span><p class="qc-why__t">The production plan breaks.</p><span class="qc-why__e">Quality news arrives after the plan is set.</span></li>
-          <li class="qc-why__q" aria-hidden="true"><span>Why?</span></li>
+          <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
           <li class="qc-why__s"><span class="qc-why__k">QC</span><p class="qc-why__t">A lot comes out off-spec and needs rework.</p><span class="qc-why__e">200–300 kg of bad yarn per machine before a fix.</span></li>
-          <li class="qc-why__q" aria-hidden="true"><span>Why?</span></li>
+          <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
           <li class="qc-why__s"><span class="qc-why__k">The frame</span><p class="qc-why__t">The machine kept spinning with the fault.</p><span class="qc-why__e">Up to 8 hours between lab samples.</span></li>
-          <li class="qc-why__q" aria-hidden="true"><span>Why?</span></li>
+          <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
           <li class="qc-why__s is-origin"><span class="qc-why__k">Origin · The lab</span><p class="qc-why__t">The failed test was caught, but reached the supervisor late, by phone, and nobody owned it.</p><span class="qc-why__e">“I did tell him.” “Nobody called me.”</span></li>
         </ol>
         <div class="qc-band"><span>Where the delay starts</span><p>Not at dispatch. It starts the moment a lab test fails and nobody owns it.</p></div>
@@ -1233,12 +1260,7 @@
         <p class="prose">Bad yarn breaks the plan, the order ships late, and QC takes the blame.</p>
         <figure class="qc-dom" id="qcDomino">
           <div class="qc-dom__stage" aria-hidden="true">
-            <div class="qc-dom__floor">
-              <div class="qc-db" style="--i:0"><i class="f"></i><i class="s"></i><i class="t"></i></div>
-              <div class="qc-db" style="--i:1"><i class="f"></i><i class="s"></i><i class="t"></i></div>
-              <div class="qc-db" style="--i:2"><i class="f"></i><i class="s"></i><i class="t"></i></div>
-              <div class="qc-db" style="--i:3"><i class="f"></i><i class="s"></i><i class="t"></i></div>
-            </div>
+            <div class="qc-dom__row"><span class="qc-d" style="--i:0"></span><span class="qc-d" style="--i:1"></span><span class="qc-d" style="--i:2"></span><span class="qc-d" style="--i:3"></span></div>
           </div>
           <ol class="qc-dom__labels">
             <li><b>QC</b>bad yarn, rework</li>
@@ -1250,30 +1272,9 @@
         </figure>
       </section>
 
-      <!-- 08 -->
-      <section id="choosing" class="sec">
-        <div class="eyebrow">09 · Choosing the problem</div>
-        <h2 class="sec__h">Why QC, not planning or logistics.</h2>
-        <p class="prose">QC sits at the start of the chain, and it is the one place design can change. Hover or tap a point.</p>
-        <div class="qc-mx" id="qcMatrix">
-          <div class="qc-mx__plot">
-            <span class="qc-mx__y">Business impact →</span><span class="qc-mx__x">Can design change it? →</span>
-            <button type="button" class="qc-pt" style="--x:20%;--y:30%" data-t="Logistics: high impact, but late dispatch is a symptom. Design can’t speed up a truck.">Logistics</button>
-            <button type="button" class="qc-pt" style="--x:34%;--y:46%" data-t="Planning: plans break mainly because of quality news from earlier batches.">Planning</button>
-            <button type="button" class="qc-pt is-pick is-on" style="--x:78%;--y:24%" data-t="QC: the start of the chain. The results already exist; they just reach people late. That is a design problem.">QC</button>
-            <button type="button" class="qc-pt" style="--x:60%;--y:76%" data-t="Subjective checks like hand feel: real, but rare and low impact.">Hand feel</button>
-          </div>
-          <p class="qc-mx__tip" aria-live="polite">QC: the start of the chain. The results already exist; they just reach people late. That is a design problem.</p>
-        </div>
-        <div class="qc-pull">
-          <div class="qc-strike"><span>Phone call</span><i>→</i><span>Paper register</span><i>→</i><s>“I did tell him.”</s></div>
-          <p><b>Problem statement.</b> When a lab test fails, nobody can prove who was told, nobody owns the fix, and the plant head hears when it is already late.</p>
-        </div>
-      </section>
-
       <!-- 09 -->
       <section id="hmw" class="sec">
-        <div class="eyebrow">10 · Reframing</div>
+        <div class="eyebrow">09 · Reframing</div>
         <h2 class="sec__h">How might we…</h2>
         <ol class="qc-hmw">
           <li><span>01</span>Alert the right person fast?</li>
@@ -1284,7 +1285,7 @@
 
       <!-- 10 -->
       <section id="turn" class="sec">
-        <div class="eyebrow">11 · The turning point</div>
+        <div class="eyebrow">10 · The turning point</div>
         <h2 class="sec__h">“Zoom out before you zoom in.”</h2>
         <p class="prose">The jury called our first story too narrow: it opened on an alert app. So we <mark class="hl">retold it from the whole mill down to QC</mark>, and let the alert arrive last.</p>
         <div class="qc-ba">
@@ -1296,7 +1297,7 @@
 
       <!-- 11 -->
       <section id="idea" class="sec">
-        <div class="eyebrow">12 · Solution</div>
+        <div class="eyebrow">11 · Solution</div>
         <div class="qc-band"><span>Problem statement</span><p>How might we get a failed test to one owner, fast, without adding work on the floor?</p></div>
         <h2 class="sec__h qc-mt">A system that…</h2>
         <div class="qc-sol">
@@ -1308,7 +1309,7 @@
 
       <!-- 12 -->
       <section id="design" class="sec">
-        <div class="eyebrow">13 · Design decisions</div>
+        <div class="eyebrow">12 · Design decisions</div>
         <h2 class="sec__h">Four questions shaped the product.</h2>
         <p class="prose">Each one went through versions: a first build, lo-fi rework after testing, and the final pick.</p>
         <div class="qc-band"><span>My goal</span><p>Give every failed test one owner within five minutes, without asking anyone on the floor to do more than they do today.</p></div>
@@ -1316,11 +1317,11 @@
         <article class="qc-dq">
           <header class="qc-dq__hd"><span class="qc-k">Decision 01 · Ownership</span><h3>How does a supervisor say “this one is mine”?</h3><p>In the first build, the alert asked the supervisor to confirm he had seen it. A status bar then tracked Alert, Seen, Working, Fixed.</p></header>
           <div class="qc-ex">
-            <figure class="qc-ex__vis"><img src="qc/old-takeover.webp" alt="v1 alert with a Seen, I’m on it button" loading="lazy"><img src="qc/old-seen.webp" alt="v1 supervisor view with four status steps" loading="lazy"></figure>
+            <figure class="qc-ex__vis"><img src="qc/old-takeover.webp?v=2" alt="v1 alert with a Seen, I’m on it button" loading="lazy"><img src="qc/old-seen.webp?v=2" alt="v1 supervisor view with four status steps" loading="lazy"></figure>
             <div class="qc-ex__txt"><span class="qc-ex__tag">v1 · First build</span><h4>“Seen, I’m on it” and four states</h4><ul class="qc-pc"><li class="is-p">A familiar acknowledge pattern</li><li class="is-c">Seeing is not owning: nobody knew who was fixing</li><li class="is-c">Four states for one busy person to manage</li></ul></div>
           </div>
           <div class="qc-ex is-flip">
-            <figure class="qc-ex__vis"><img src="qc/wf-alert.webp" alt="Lo-fi alert with I’m fixing it and Later" loading="lazy"></figure>
+            <figure class="qc-ex__vis"><img src="qc/wf-alert.webp?v=2" alt="Lo-fi alert with I’m fixing it and Later" loading="lazy"></figure>
             <div class="qc-ex__txt"><span class="qc-ex__tag">Lo-fi · After testing</span><h4>One verb: “I’m fixing it”</h4><ul class="qc-pc"><li class="is-p">The button says what it means: ownership</li><li class="is-p">“Later” only for people it escalated to</li><li class="is-c">No urgency yet: a fault looks like any other screen</li></ul></div>
           </div>
           <div class="qc-pick">
@@ -1351,12 +1352,12 @@
         <article class="qc-dq">
           <header class="qc-dq__hd"><span class="qc-k">Decision 02 · The fix report</span><h3>How much should a fix report ask?</h3><p>The report turns every fix into data: which parts fail, and why. The first version asked for a lot.</p></header>
           <div class="qc-ex">
-            <figure class="qc-ex__vis"><img src="qc/old-cause.webp" alt="v1 fix report: what caused it, eight options and a note" loading="lazy"></figure>
+            <figure class="qc-ex__vis"><img src="qc/old-cause.webp?v=2" alt="v1 fix report: what caused it, eight options and a note" loading="lazy"></figure>
             <div class="qc-ex__txt"><span class="qc-ex__tag">v1 · First build</span><h4>“What caused it?” with eight causes and a note</h4><ul class="qc-pc"><li class="is-p">Rich data on every fault</li><li class="is-c">A long list of small targets, in English only</li><li class="is-c">Asks for a cause a supervisor often can’t name yet</li></ul></div>
           </div>
           <div class="qc-band"><span>User insight</span><p>Floor staff skip anything that looks like a form, and many would rather read Hindi.</p></div>
           <div class="qc-ex is-flip">
-            <figure class="qc-ex__vis"><img src="qc/wf-fix.webp" alt="Lo-fi fix report with one question and six large answers" loading="lazy"></figure>
+            <figure class="qc-ex__vis"><img src="qc/wf-fix.webp?v=2" alt="Lo-fi fix report with one question and six large answers" loading="lazy"></figure>
             <div class="qc-ex__txt"><span class="qc-ex__tag">Lo-fi · After testing</span><h4>One question, six large answers</h4><ul class="qc-pc"><li class="is-p">“What did you fix?” is something he always knows</li><li class="is-p">Cause, yarn affected, note and photo folded away</li><li class="is-c">Still English only</li></ul></div>
           </div>
           <div class="qc-pick">
@@ -1402,7 +1403,7 @@
 
       <!-- 13 -->
       <section id="result" class="sec">
-        <div class="eyebrow">14 · The final result</div>
+        <div class="eyebrow">13 · The final result</div>
         <h2 class="sec__h">One failed test, from the lab to closed.</h2>
         <video class="qc-video" id="qcVid" src="qc/qc-flow.mp4?v=2" poster="qc/qc-flow-poster.webp?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the live prototype: a failed test is reported, alerted, fixed, re-tested and recorded"></video>
         <p class="cap">The working prototype, from the lab report to the dashboard record. <a class="qc-link" href="https://tanzolo96.github.io/Studio-3/#demo" target="_blank" rel="noopener">Try the prototype ↗</a></p>
@@ -1418,7 +1419,7 @@
 
       <!-- SYSTEM -->
       <section id="system" class="sec">
-        <div class="eyebrow">15 · Design system</div>
+        <div class="eyebrow">14 · Design system</div>
         <h2 class="sec__h">One language for the floor and the desk.</h2>
         <p class="prose">24 colour tokens with night and day modes, 9 text styles and 12 components, shared by the phone and the dashboard. <mark class="hl">Red appears only when something on the floor is wrong.</mark></p>
         <figure class="qc-fig"><img class="qc-win qc-dsb" src="qc/ds-board.webp" alt="QC Alert design system: colour, typography, actions, navigation, content and four principles" loading="lazy">
@@ -1427,7 +1428,7 @@
 
       <!-- CLOSE -->
       <section id="taught" class="sec sec--close">
-        <div class="eyebrow">16 · Reflection</div>
+        <div class="eyebrow">15 · Reflection</div>
         <h2 class="sec__h">What this project taught me.</h2>
         <div class="qc-refl">
           <div><h4>Follow one real event, end to end</h4><p>One failed test, traced from the lab to the floor and back, showed more than any survey.</p></div>
