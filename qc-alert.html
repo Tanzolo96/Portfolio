@@ -382,7 +382,7 @@
   <div class="layout">
     <aside class="side">
       <h1 class="side__title">QC Alert</h1>
-      <div class="side__rt">Case study · Studio III</div>
+      <div class="side__rt">Client project · Spinning mill</div>
       <div class="side__tags"><span>UX research</span><span>Service design</span><span>Enterprise UX</span></div>
       <p class="side__sum">A phone app and a dashboard that give every failed yarn test one owner, a timer and a record.</p>
       <div class="side__navlabel">Navigation</div>
@@ -396,7 +396,7 @@
         <a href="#solution">The solution</a>
         <a href="#roles">A view per role</a>
         <a href="#process">Wireframe to final</a>
-        <a href="#feedback">After the jury</a>
+        <a href="#feedback">Second iteration</a>
         <a href="#details">Interaction details</a>
         <a href="#impact">Impact</a>
         <a href="#lessons">Next and lessons</a>
@@ -413,7 +413,7 @@
         <dl class="fv-meta">
           <div><dt>My role</dt><dd>Research, flows, UI, design system and the coded prototype</dd></div>
           <div><dt>Team</dt><dd>Mannur Thishya, Yagna Khandelwal, Ishita Sharma, Tanish Maheshwari</dd></div>
-          <div><dt>Context</dt><dd>Studio III, Enterprise UX. B.Des Interaction Design, 2026</dd></div>
+          <div><dt>Client</dt><dd>A yarn spinning mill: its lab, floor supervisors, QC manager and plant head</dd></div>
           <div><dt>Built with</dt><dd>Figma, React and TypeScript, a shared live demo across devices</dd></div>
         </dl>
       </section>
@@ -454,7 +454,7 @@
           <article class="fv-person"><img src="qc/p-lab-tester.webp" alt="The lab tester" loading="lazy"><div><h3>Lab tester</h3><span class="dev">Phone · every shift</span><q>I did tell him.</q><p><b>Needs</b> to report a fail fast and prove it was passed on.</p></div></article>
           <article class="fv-person"><img src="qc/p-supervisor.webp" alt="The shift supervisor" loading="lazy"><div><h3>Shift supervisor</h3><span class="dev">Phone · every shift</span><q>Nobody called me.</q><p><b>Needs</b> to hear about his frame at once, even on a loud floor.</p></div></article>
           <article class="fv-person"><img src="qc/p-qc-manager.webp" alt="The QC manager" loading="lazy"><div><h3>QC manager</h3><span class="dev">Dashboard · daily</span><q>I can see neither side.</q><p><b>Needs</b> to see what is open, who it waits on, and if it was really fixed.</p></div></article>
-          <article class="fv-person"><img src="qc/p-plant-head.webp" alt="The plant head" loading="lazy"><div><h3>Plant head</h3><span class="dev">Dashboard · weekly</span><q>“I find out when it’s already late.”</q><p><b>Needs</b> the story of the week, without reading every alert.</p></div></article>
+          <article class="fv-person"><img src="qc/p-plant-head.webp" alt="The plant head" loading="lazy"><div><h3>Plant head</h3><span class="dev">Dashboard · weekly</span><q>I find out when it’s already late.</q><p><b>Needs</b> the story of the week, without reading every alert.</p></div></article>
         </div>
       </section>
 
@@ -521,15 +521,15 @@
       </section>
 
       <section id="feedback" class="sec">
-        <div class="eyebrow">10 · After the jury</div>
-        <h2 class="sec__h">The jury called the dashboard text-heavy. We rebuilt it.</h2>
-        <p class="prose">The jury backed the ownership and re-test model, but found the dashboard hard to read. We kept the content and changed how it is shown.</p>
+        <div class="eyebrow">10 · Second iteration</div>
+        <h2 class="sec__h">The first dashboard was too text-heavy. We rebuilt it.</h2>
+        <p class="prose">The ownership and re-test model held up, but the first dashboard read like a message log. We kept the content and changed how it is shown.</p>
         <div class="fv-ba">
-          <figure><img src="qc/dash-before.webp" alt="Dashboard before the jury: lists of messages" loading="lazy"><figcaption>Before · shown at the jury</figcaption></figure>
-          <figure><img src="qc/dash-after.webp" alt="Dashboard after the jury: cards, counts and charts" loading="lazy"><figcaption>After · rebuilt</figcaption></figure>
+          <figure><img src="qc/dash-before.webp" alt="First dashboard: lists of messages" loading="lazy"><figcaption>Before · first version</figcaption></figure>
+          <figure><img src="qc/dash-after.webp" alt="Rebuilt dashboard: cards, counts and charts" loading="lazy"><figcaption>After · rebuilt</figcaption></figure>
         </div>
         <table class="fv-done">
-          <thead><tr><th>The jury asked</th><th>What we did</th></tr></thead>
+          <thead><tr><th>What needed to change</th><th>What we did</th></tr></thead>
           <tbody>
             <tr><td>Reduce reading effort</td><td>Large counts, one chart per question, short labels instead of message lists</td></tr>
             <tr><td>Clear severity, owner, age and next action</td><td>Each live alert shows a severity dot, its owner, a running timer and the next step</td></tr>
