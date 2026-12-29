@@ -1019,6 +1019,19 @@
 .qc-dom.is-fall .qc-d{transform:rotate(33deg)}
 .qc-d{transition:transform .42s cubic-bezier(.55,0,.8,.45),box-shadow .42s ease;transition-delay:calc(var(--i) * .34s)}
 .qc-dom.is-fall .qc-d:nth-child(4){transform:rotate(90deg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),-7px -9px 0 0 var(--sc),-7px -9px 0 1px rgba(0,0,0,.05)}
+/* v12 why row: quiet */
+.qc-why{align-items:center;gap:0;margin-top:28px}
+.qc-why__s{background:none;padding:0;border-radius:0;flex:1 1 0}
+.qc-why__k{font-size:10px;color:var(--faint)}
+.qc-why__t{margin-top:6px;font-size:clamp(15px,1.3vw,17px);line-height:1.3}
+.qc-why__s.is-origin{background:none;padding:0 0 0 14px;border-left:2px solid var(--accent);flex-grow:1.2}
+.qc-why__s.is-origin .qc-why__k{color:var(--accent)}
+.qc-why__s.is-origin .qc-why__t{color:var(--accent)}
+.qc-why__q{flex:none;padding:0 clamp(8px,1.4vw,16px)}
+.qc-why__q span{background:none;padding:0;border-radius:0;font-size:10px;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:2px}
+.qc-why__q span::after{content:"→";font-size:14px;color:var(--faint)}
+@media (max-width:900px){.qc-why{align-items:flex-start;gap:10px}.qc-why__q{padding:0}.qc-why__q span{flex-direction:row;gap:6px}.qc-why__q span::after{content:"↓"}}
+.qc-why__s.is-origin{border-radius:0}
 
 .qc-dash{font-family:var(--sans);font-weight:500;margin:0 .04em}
 .qc-phx{aspect-ratio:21/8;border:0;border-radius:16px}
@@ -1183,15 +1196,15 @@
         <h2 class="sec__h">We kept asking “why?”, one step upstream.</h2>
         <p class="prose">Every answer pointed further back in the plant, until there was nothing behind it.</p>
         <ol class="qc-why" id="qcWhy">
-          <li class="qc-why__s"><span class="qc-why__k">Logistics</span><p class="qc-why__t">The order leaves late.</p><span class="qc-why__e">A penalty on every late delivery.</span></li>
+          <li class="qc-why__s"><span class="qc-why__k">Logistics</span><p class="qc-why__t">Order ships late</p></li>
           <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
-          <li class="qc-why__s"><span class="qc-why__k">Planning</span><p class="qc-why__t">The production plan breaks.</p><span class="qc-why__e">Quality news arrives after the plan is set.</span></li>
+          <li class="qc-why__s"><span class="qc-why__k">Planning</span><p class="qc-why__t">Plan breaks</p></li>
           <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
-          <li class="qc-why__s"><span class="qc-why__k">QC</span><p class="qc-why__t">A lot comes out off-spec and needs rework.</p><span class="qc-why__e">200–300 kg of bad yarn per machine before a fix.</span></li>
+          <li class="qc-why__s"><span class="qc-why__k">QC</span><p class="qc-why__t">Lot comes out off-spec</p></li>
           <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
-          <li class="qc-why__s"><span class="qc-why__k">The frame</span><p class="qc-why__t">The machine kept spinning with the fault.</p><span class="qc-why__e">Up to 8 hours between lab samples.</span></li>
+          <li class="qc-why__s"><span class="qc-why__k">The frame</span><p class="qc-why__t">Machine kept running</p></li>
           <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
-          <li class="qc-why__s is-origin"><span class="qc-why__k">Origin · The lab</span><p class="qc-why__t">The failed test was caught, but reached the supervisor late, by phone, and nobody owned it.</p><span class="qc-why__e">“I did tell him.” “Nobody called me.”</span></li>
+          <li class="qc-why__s is-origin"><span class="qc-why__k">Origin · the lab</span><p class="qc-why__t">Failed test reached nobody in time</p></li>
         </ol>
         <div class="qc-band"><span>Where the delay starts</span><p>Not at dispatch. It starts the moment a lab test fails and nobody owns it.</p></div>
       </section>
