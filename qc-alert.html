@@ -391,6 +391,10 @@
 @media (max-width:760px){.qc-cover{grid-template-columns:1fr;min-height:0}.qc-cover__txt{padding-bottom:0}.qc-cover__vis{justify-self:center;width:220px;margin-top:6px}.qc-cover__chip{left:-70px}}
 .fv-meta + *{margin-top:0}
 @media(max-width:720px){.fv-meta{grid-template-columns:1fr 1fr}}
+.qc-ask{margin:24px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,48px)}
+.qc-ask li{counter-increment:q;display:flex;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:clamp(17px,1.7vw,20px);letter-spacing:-0.015em;line-height:1.3;color:var(--ink)}
+.qc-ask li::before{content:counter(q,decimal-leading-zero);font-family:var(--mono);font-weight:400;font-size:11px;color:var(--accent)}
+@media (max-width:620px){.qc-ask{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="cursors.css">
 </head>
@@ -471,7 +475,7 @@
       <section id="research" class="sec">
         <div class="eyebrow">03 · Research and discovery</div>
         <h2 class="sec__h">Wide across the mill first, then deep into one failed test</h2>
-        <p class="prose">We visited a working mill before choosing a problem. Round 1 asked planning, QC and logistics the same five questions, so their answers could be compared. Round 2 went deep into QC with the people who handle a failed test.</p>
+        <p class="prose">We visited a working mill before choosing a problem. Round 1 asked planning, QC and logistics the same six questions, so their answers could be compared. Round 2 went deep into QC with the people who handle a failed test.</p>
         <div class="fv-photos">
           <figure><img src="qc/f-gate.webp" alt="The mill gate" loading="lazy"><figcaption>The mill</figcaption></figure>
           <figure><img src="qc/f-planning.webp" alt="Production planning" loading="lazy"><figcaption>Planning</figcaption></figure>
@@ -483,6 +487,15 @@
           <li><span class="fv-k">Method 02</span><b>Contextual interviews</b><p>Talked to people at their own desk or frame, during a real shift.</p></li>
           <li><span class="fv-k">Method 03</span><b>Following one test</b><p>Traced one real failed test from the lab to the floor, asking at every step who knew, when, and how.</p></li>
         </ul>
+        <h3 class="fv-sub">The same questions, at every desk</h3>
+        <ol class="qc-ask">
+          <li>What goes wrong most often?</li>
+          <li>When a test fails, what happens next?</li>
+          <li>Who do you tell, and how do they hear?</li>
+          <li>How long before someone starts the fix?</li>
+          <li>How do you know it was really fixed?</li>
+          <li>Where is any of this written down?</li>
+        </ol>
       </section>
 
       <section id="people" class="sec">
