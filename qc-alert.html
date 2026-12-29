@@ -1033,6 +1033,31 @@
 @media (max-width:900px){.qc-why{align-items:flex-start;gap:10px}.qc-why__q{padding:0}.qc-why__q span{flex-direction:row;gap:6px}.qc-why__q span::after{content:"↓"}}
 .qc-why__s.is-origin{border-radius:0}
 
+/* v13 */
+.qc-three{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.qc-three div{border-top:1px solid var(--ink);padding-top:14px}
+.qc-three .qc-k{color:var(--accent)}
+.qc-three h4{margin-top:8px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)}
+.qc-three p{margin-top:8px;font-size:14.5px;line-height:1.55;color:var(--sub)}
+.qc-insight{margin-top:34px;font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,30px);letter-spacing:-0.02em;line-height:1.2;color:var(--ink)}
+.qc-insight em{font-style:normal;color:var(--accent)}
+.qc-p__q{display:none}
+.qc-p__say{display:block;margin-top:4px;font-family:var(--display);font-weight:700;font-size:clamp(15px,1.4vw,17px);letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+.qc-ppl__end{margin-top:22px;font-size:15.5px;color:var(--sub)}
+.qc-res{margin-top:24px;width:100%;border-collapse:collapse;font-size:15px}
+.qc-res th{text-align:left;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:0 12px 10px 0}
+.qc-res td{padding:14px 12px 14px 0;border-top:1px solid var(--line);color:var(--sub);vertical-align:top}
+.qc-res td:first-child{color:var(--ink);font-weight:500;width:34%}
+.qc-res td:last-child{color:var(--accent);font-weight:600}
+.qc-res tbody tr:last-child td{border-bottom:1px solid var(--line)}
+#outcome .cap{margin-top:14px}
+.qc-refl .qc-k{display:block;margin-bottom:8px;color:var(--faint)}
+.qc-refl--next{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qc-refl--next .qc-k{color:var(--accent)}
+@media (max-width:620px){.qc-three,.qc-refl--next{grid-template-columns:1fr}.qc-res{font-size:13.5px}.qc-res td:first-child{width:auto}}
+.qc-p,.qc-p.is-on,.qc-p .qc-p__img,.qc-p.is-on .qc-p__img{transform:none!important}
+.qc-ppl{align-items:start}
+
 .qc-dash{font-family:var(--sans);font-weight:500;margin:0 .04em}
 .qc-phx{aspect-ratio:21/8;border:0;border-radius:16px}
 
@@ -1090,8 +1115,9 @@
         <a href="#idea">Solution</a>
         <a href="#design">Design decisions</a>
         <a href="#result">The final result</a>
+        <a href="#outcome">The result</a>
         <a href="#system">Design system</a>
-        <a href="#taught">Reflection</a>
+        <a href="#taught">What’s next</a>
       </nav>
       <a href="portfolio.html" target="_top" class="side__back">← Back to all projects</a>
     </aside>
@@ -1176,13 +1202,14 @@
       <section id="heard" class="sec">
         <div class="eyebrow">04 · What we heard</div>
         <h2 class="sec__h">Every desk pointed one step back.</h2>
-        <p class="prose">Logistics blamed planning. Planning blamed late quality news. QC said nobody owns the alert, and <mark class="hl">everyone heard about problems by phone</mark>. Hover or tap a person to read what they told us.</p>
+        <p class="prose">Logistics blamed planning. Planning blamed late quality news. QC said nobody owns the alert, and <mark class="hl">everyone heard about problems by phone</mark>.</p>
         <div class="qc-ppl" id="qcPpl">
-          <button type="button" class="qc-p"><span class="qc-p__img"><img src="qc/p-plant-head.webp" alt="Mohit Maheshwari, plant head" loading="lazy"><span class="qc-p__q">“I find out when it’s already late.”</span></span><span class="qc-p__n">Plant head</span></button>
-          <button type="button" class="qc-p"><span class="qc-p__img"><img src="qc/p-supervisor.webp" alt="The shift supervisor" loading="lazy"><span class="qc-p__q">“Nobody called me.”</span></span><span class="qc-p__n">Shift supervisor</span></button>
-          <button type="button" class="qc-p"><span class="qc-p__img"><img src="qc/p-lab-tester.webp" alt="The lab tester" loading="lazy"><span class="qc-p__q">“I did tell him.”</span></span><span class="qc-p__n">Lab tester</span></button>
-          <button type="button" class="qc-p"><span class="qc-p__img"><img src="qc/p-qc-manager.webp" alt="The QC manager" loading="lazy"><span class="qc-p__q">“I can see neither side.”</span></span><span class="qc-p__n">QC manager</span></button>
+          <button type="button" class="qc-p"><span class="qc-p__img"><img src="qc/p-lab-tester.webp" alt="The lab tester" loading="lazy"></span><span class="qc-p__n">Lab tester</span><span class="qc-p__say">“I did tell him.”</span></button>
+          <button type="button" class="qc-p"><span class="qc-p__img"><img src="qc/p-supervisor.webp" alt="The shift supervisor" loading="lazy"></span><span class="qc-p__n">Shift supervisor</span><span class="qc-p__say">“Nobody called me.”</span></button>
+          <button type="button" class="qc-p"><span class="qc-p__img"><img src="qc/p-qc-manager.webp" alt="The QC manager" loading="lazy"></span><span class="qc-p__n">QC manager</span><span class="qc-p__say">“I can see neither side.”</span></button>
+          <button type="button" class="qc-p"><span class="qc-p__img"><img src="qc/p-plant-head.webp" alt="Mohit Maheshwari, plant head" loading="lazy"></span><span class="qc-p__n">Plant head</span><span class="qc-p__say">“I find out when it’s already late.”</span></button>
         </div>
+        <p class="qc-ppl__end">Everyone did their part. The news still got lost between them.</p>
         <div class="qc-depts">
           <div><span class="qc-k">Logistics</span>Orders leave late. Penalties, no warning.</div>
           <div><span class="qc-k">Planning</span>Plans keep breaking. Surprised by quality news.</div>
@@ -1258,12 +1285,13 @@
       <!-- 06 -->
       <section id="synthesis" class="sec">
         <div class="eyebrow">07 · Synthesis</div>
-        <h2 class="sec__h">Data → Findings → Insight</h2>
-        <div class="qc-dfi">
-          <div><span class="qc-k">Data</span><p>Tests every 8 hours. Results on paper. News by phone.</p></div>
-          <div><span class="qc-k">Findings</span><p>Each stage keeps its own notes. Nobody traces a fault to its machine.</p></div>
-          <div class="is-key"><span class="qc-k">Insight</span><p>Faults weren’t found late. They were owned late.</p></div>
+        <h2 class="sec__h">Three things went wrong, every time.</h2>
+        <div class="qc-three">
+          <div><span class="qc-k">01</span><h4>The news is written down, not sent</h4><p>A failed test goes into a paper register. Telling the floor is a separate phone call. Miss the call, and the news stops.</p></div>
+          <div><span class="qc-k">02</span><h4>Nobody owns the fix</h4><p>The lab says it passed the news on. The supervisor says it never came. Neither can prove it.</p></div>
+          <div><span class="qc-k">03</span><h4>Nobody checks the fix</h4><p>The machine is repaired, but the yarn isn’t tested again until the next routine sample, hours later.</p></div>
         </div>
+        <p class="qc-insight">Faults weren’t found late. <em>They were owned late.</em></p>
       </section>
 
       <!-- 07 -->
@@ -1430,9 +1458,25 @@
         </div>
       </section>
 
+      <!-- OUTCOME -->
+      <section id="outcome" class="sec">
+        <div class="eyebrow">14 · The result</div>
+        <h2 class="sec__h">Every failed test now has an owner, a clock and proof.</h2>
+        <table class="qc-res">
+          <thead><tr><th></th><th>Today</th><th>With QC Alert</th></tr></thead>
+          <tbody>
+            <tr><td>Who owns the fault</td><td>Unclear</td><td>One person, named by a tap</td></tr>
+            <tr><td>Time until someone starts fixing</td><td>Not tracked</td><td>3 min, typical*</td></tr>
+            <tr><td>Proof it was fixed</td><td>None</td><td>A passing re-test, every time</td></tr>
+            <tr><td>Bad yarn made before the fix</td><td>About 250 kg</td><td>142 kg*</td></tr>
+          </tbody>
+        </table>
+        <p class="cap">“Today” comes from our interviews and the failed test we followed. *Simulated in the working prototype, not a real mill. A trial at Maral is the next step.</p>
+      </section>
+
       <!-- SYSTEM -->
       <section id="system" class="sec">
-        <div class="eyebrow">14 · Design system</div>
+        <div class="eyebrow">15 · Design system</div>
         <h2 class="sec__h">One language for the floor and the desk.</h2>
         <p class="prose">24 colour tokens with night and day modes, 9 text styles and 12 components, shared by the phone and the dashboard. <mark class="hl">Red appears only when something on the floor is wrong.</mark></p>
         <figure class="qc-fig"><img class="qc-win qc-dsb" src="qc/ds-board.webp" alt="QC Alert design system: colour, typography, actions, navigation, content and four principles" loading="lazy">
@@ -1441,12 +1485,16 @@
 
       <!-- CLOSE -->
       <section id="taught" class="sec sec--close">
-        <div class="eyebrow">15 · Reflection</div>
-        <h2 class="sec__h">What this project taught me.</h2>
+        <div class="eyebrow">16 · What’s next</div>
+        <h2 class="sec__h">What comes next, and what this taught me.</h2>
+        <div class="qc-refl qc-refl--next">
+          <div><span class="qc-k">Next</span><h4>Trial it in the mill</h4><p>Measure time to “I’m fixing it”, repair and re-test on real failed tests, and test the alert at frame-side noise.</p></div>
+          <div><span class="qc-k">Next</span><h4>Fit the mill’s systems</h4><p>Connect QC Alert to the mill’s ERP, and hand open alerts over at shift change.</p></div>
+        </div>
         <div class="qc-refl">
-          <div><h4>Follow one real event, end to end</h4><p>One failed test, traced from the lab to the floor and back, showed more than any survey.</p></div>
-          <div><h4>Cutting is designing</h4><p>Held yarn, sensors and half the dashboard didn’t make it, and the product got clearer each time.</p></div>
-          <div><h4>The story is part of the design</h4><p>The jury didn’t change the app much. It changed how we explained it, and that changed the dashboard.</p></div>
+          <div><span class="qc-k">Lesson</span><h4>Follow one real event, end to end</h4><p>One failed test, traced from the lab to the floor and back, showed more than any survey.</p></div>
+          <div><span class="qc-k">Lesson</span><h4>Cutting is designing</h4><p>Held yarn, sensors and half the dashboard didn’t make it, and the product got clearer each time.</p></div>
+          <div><span class="qc-k">Lesson</span><h4>The story is part of the design</h4><p>The jury didn’t change the app much. It changed how we explained it, and that changed the dashboard.</p></div>
         </div>
       </section>
 
