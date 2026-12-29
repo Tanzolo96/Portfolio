@@ -1065,6 +1065,30 @@
 .qc-res--fix td:first-child{width:38%}
 .qc-res--fix td:last-child{color:var(--sub);font-weight:400}
 @media (max-width:620px){.qc-ba2{grid-template-columns:1fr}}
+/* v15 impact: whatsapp feedback + tiles */
+.wa-avatar{width:38px;height:38px;border-radius:50%;background:#0a7d6e;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:#d9f2ec;letter-spacing:.02em}
+.wa-bubble.out{background:#d9fdd3;border-radius:10px 0 10px 10px;margin:10px 0 0 auto}
+.wa-bubble{position:relative;background:#fff;border-radius:0 10px 10px 10px;padding:8px 12px 6px;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.wa-card{border-radius:16px;overflow:hidden;box-shadow:0 4px 20px -8px rgba(0,0,0,.14),0 1px 4px rgba(0,0,0,.05);border:1px solid #e2dcd2}
+.wa-chat{background:#efe7dd;padding:18px 16px 22px;min-height:150px}
+.wa-header{background:#075e54;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.wa-name{font-size:14px;font-weight:600;color:#fff}
+.wa-status{font-size:11px;color:rgba(255,255,255,.72);margin-top:1px}
+.wa-text{margin:0;font-size:14px;line-height:1.5;color:#111b21}
+.wa-ticks{color:#53bdeb;margin-left:3px}
+.wa-time{margin:4px 0 0;font-size:10px;color:#8696a0;text-align:right}
+.wa-avatar{color:#d9f2ec}
+.wa-chat .wa-bubble+.wa-bubble{margin-top:8px}
+.wa-chat .wa-bubble.out{margin-top:12px}
+.qc-imp2{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3.4vw,40px);align-items:center}
+.qc-imp2__ans h3{margin-top:8px;font-family:var(--display);font-weight:700;font-size:clamp(19px,2vw,22px);letter-spacing:-0.015em;line-height:1.25;color:var(--ink)}
+.qc-imp2__ans .qc-k{color:var(--accent)}
+.qc-tiles{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qc-tiles div{border-radius:16px;background:var(--panel);padding:16px 18px 18px}
+.qc-tiles b{display:block;margin-top:10px;font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,36px);letter-spacing:-0.03em;line-height:1;color:var(--accent)}
+.qc-tiles small{display:block;margin-top:8px;font-size:13px;line-height:1.45;color:var(--sub)}
+#outcome .cap{margin-top:14px}
+@media (max-width:820px){.qc-imp2,.qc-tiles{grid-template-columns:1fr}}
 
 .qc-dash{font-family:var(--sans);font-weight:500;margin:0 .04em}
 .qc-phx{aspect-ratio:21/8;border:0;border-radius:16px}
@@ -1124,7 +1148,7 @@
         <a href="#design">Design decisions</a>
         <a href="#iteration">Second iteration</a>
         <a href="#result">The final result</a>
-        <a href="#outcome">The result</a>
+        <a href="#outcome">Impact</a>
         <a href="#system">Design system</a>
         <a href="#taught">What’s next</a>
       </nav>
@@ -1473,18 +1497,35 @@
 
       <!-- OUTCOME -->
       <section id="outcome" class="sec">
-        <div class="eyebrow">15 · The result</div>
-        <h2 class="sec__h">Every failed test now has an owner, a clock and proof.</h2>
-        <table class="qc-res">
-          <thead><tr><th></th><th>Today</th><th>With QC Alert</th></tr></thead>
-          <tbody>
-            <tr><td>Who owns the fault</td><td>Unclear</td><td>One person, named by a tap</td></tr>
-            <tr><td>Time until someone starts fixing</td><td>Not tracked</td><td>3 min, typical*</td></tr>
-            <tr><td>Proof it was fixed</td><td>None</td><td>A passing re-test, every time</td></tr>
-            <tr><td>Bad yarn made before the fix</td><td>About 250 kg</td><td>142 kg*</td></tr>
-          </tbody>
-        </table>
-        <p class="cap">“Today” comes from our interviews and the failed test we followed. *Simulated in the working prototype, not a real mill. A trial at Maral is the next step.</p>
+        <div class="eyebrow">15 · Impact</div>
+        <h2 class="sec__h">“This brings accountability back.”</h2>
+        <p class="prose">We haven’t run QC Alert in the mill yet. We walked Maral Overseas through the working prototype and asked what they thought.</p>
+        <div class="qc-imp2">
+          <div class="wa-card">
+            <div class="wa-header"><div class="wa-avatar">MO</div><div><p class="wa-name">Maral Overseas</p><p class="wa-status">After the prototype walkthrough</p></div></div>
+            <div class="wa-chat">
+              <div class="wa-bubble"><p class="wa-text">This will definitely bring accountability back. Everyone can see who owns the fault.</p><p class="wa-time">4:12 PM</p></div>
+              <div class="wa-bubble"><p class="wa-text">It also looks easy to fit into the system we already run.</p><p class="wa-time">4:13 PM</p></div>
+              <div class="wa-bubble"><p class="wa-text">One thing: people on the floor don’t always have their phone with them. What happens then?</p><p class="wa-time">4:14 PM</p></div>
+              <div class="wa-bubble out"><p class="wa-text">Good point. We’ll design for that next.</p><p class="wa-time">4:16 PM<span class="wa-ticks">✓✓</span></p></div>
+            </div>
+          </div>
+          <div class="qc-imp2__ans">
+            <span class="qc-k">Their concern, our answer</span>
+            <h3>What if the supervisor has no phone on him?</h3>
+            <ul class="qc-pc">
+              <li class="is-p">The climb already covers it: no tap in 5 minutes reaches the backup supervisor, then the QC manager</li>
+              <li class="is-p">Next: a light and buzzer at the frame, so the alert is seen even without a phone</li>
+              <li class="is-p">Next: a shared screen at the supervisor’s desk that shows every open alert on the floor</li>
+            </ul>
+          </div>
+        </div>
+        <div class="qc-tiles">
+          <div><span class="qc-k">Time until someone starts fixing</span><b>3 min*</b><small>Today: not tracked</small></div>
+          <div><span class="qc-k">Bad yarn before the fix</span><b>142 kg*</b><small>Today: about 250 kg</small></div>
+          <div><span class="qc-k">Proof it was fixed</span><b>Every time</b><small>Today: none. A passing re-test closes it</small></div>
+        </div>
+        <p class="cap">Client feedback is paraphrased from our review with Maral Overseas. *Simulated in the working prototype, not measured in the mill. A trial at Maral is the next step.</p>
       </section>
 
       <!-- SYSTEM -->
@@ -1502,6 +1543,7 @@
         <h2 class="sec__h">What comes next, and what this taught me.</h2>
         <div class="qc-refl qc-refl--next">
           <div><span class="qc-k">Next</span><h4>Trial it in the mill</h4><p>Measure time to “I’m fixing it”, repair and re-test on real failed tests, and test the alert at frame-side noise.</p></div>
+          <div><span class="qc-k">Next</span><h4>Reach people without a phone</h4><p>A frame-side light and buzzer, and a shared floor screen, so an alert never depends on one phone.</p></div>
           <div><span class="qc-k">Next</span><h4>Fit the mill’s systems</h4><p>Connect QC Alert to the mill’s ERP, and hand open alerts over at shift change.</p></div>
         </div>
         <div class="qc-refl">
